@@ -17,6 +17,11 @@ from dashboard.models import Notification
 from django.db.models import Q
 from django.contrib.humanize.templatetags.humanize import intcomma
 from django.http import JsonResponse
+from django.views.decorators.http import require_http_methods
+from django.views.decorators.csrf import csrf_protect
+import json
+from django.conf import settings
+from openai import OpenAI
 
 # Create your views here.
 
@@ -26,12 +31,11 @@ def is_admin(user):
 def is_vendor(user):
     return not user.is_superuser
 
+@login_required
+@user_passes_test(is_admin)
 def vendor_dashboard(request):
-    is_superuser = request.user.is_superuser
-    if is_superuser:
+    # Only admins can access dashboard - redirect to admin dashboard
         return redirect('admin_dashboard')
-    else:
-        return redirect('user_dashboard')
     
 @login_required
 @user_passes_test(is_admin)
@@ -45,9 +49,10 @@ def admin_dashboard(request):
     return render(request, 'dashboard/admin_dashboard.html',context)
 
 @login_required
-@user_passes_test(is_vendor)
+@user_passes_test(is_admin)
 def user_dashboard(request):
-    return render(request, 'dashboard/user_dashboard.html')
+    # Only admins can access dashboard - redirect to admin dashboard
+    return redirect('admin_dashboard')
 
 def logout(request):
     auth_logout(request)
@@ -251,6 +256,110 @@ def category_delete(request, pk):
 ### Categroy  Section End ###
 
 ### Product Section ###
+
+# 🤖 AI Product Content Generator API
+@csrf_protect
+@login_required
+@user_passes_test(is_admin)
+@require_http_methods(["POST"])
+def generate_product_content(request):
+    """Generate product content using OpenAI GPT-4o-mini"""
+    try:
+        data = json.loads(request.body)
+        product_title = data.get('title', '').strip()
+        
+        # Validate product title
+        if not product_title:
+            return JsonResponse({
+                'success': False,
+                'error': 'Product title is required'
+            }, status=400)
+        
+        # Initialize OpenAI client
+        client = OpenAI(api_key=settings.OPENAI_API_KEY)
+        
+        # Create the prompt
+        prompt = f"""You are an SEO expert and e-commerce copywriter.
+
+Generate content for the following product title:
+
+{product_title}
+
+Return ONLY valid JSON with keys:
+description, tags, meta_title, meta_description.
+
+Requirements:
+- description: 100-150 words, user-friendly, e-commerce style
+- tags: 5-7 short SEO keywords, comma-separated
+- meta_title: max 60 characters, SEO-optimized
+- meta_description: max 160 characters, compelling and SEO-friendly
+
+Return ONLY the JSON object, no markdown, no code blocks, no explanations."""
+
+        # Call OpenAI API
+        response = client.chat.completions.create(
+            model=settings.OPENAI_MODEL,
+            messages=[
+                {"role": "system", "content": "You are an SEO expert and e-commerce copywriter. Always return valid JSON only."},
+                {"role": "user", "content": prompt}
+            ],
+            temperature=0.7,
+            max_tokens=500
+        )
+        
+        # Extract response content
+        content = response.choices[0].message.content.strip()
+        
+        # Remove markdown code blocks if present
+        if content.startswith('```json'):
+            content = content[7:]
+        if content.startswith('```'):
+            content = content[3:]
+        if content.endswith('```'):
+            content = content[:-3]
+        content = content.strip()
+        
+        # Parse JSON response
+        try:
+            generated_data = json.loads(content)
+        except json.JSONDecodeError:
+            # Try to extract JSON from response if wrapped in text
+            import re
+            json_match = re.search(r'\{.*\}', content, re.DOTALL)
+            if json_match:
+                generated_data = json.loads(json_match.group())
+            else:
+                raise ValueError("Invalid JSON response from AI")
+        
+        # Validate required fields
+        required_fields = ['description', 'tags', 'meta_title', 'meta_description']
+        for field in required_fields:
+            if field not in generated_data:
+                generated_data[field] = ''
+        
+        # Ensure meta_title and meta_description are within limits
+        if len(generated_data.get('meta_title', '')) > 60:
+            generated_data['meta_title'] = generated_data['meta_title'][:57] + '...'
+        
+        if len(generated_data.get('meta_description', '')) > 160:
+            generated_data['meta_description'] = generated_data['meta_description'][:157] + '...'
+        
+        return JsonResponse({
+            'success': True,
+            'data': {
+                'description': generated_data.get('description', ''),
+                'tags': generated_data.get('tags', ''),
+                'meta_title': generated_data.get('meta_title', ''),
+                'meta_description': generated_data.get('meta_description', '')
+            }
+        })
+        
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'error': f'Error generating content: {str(e)}'
+        }, status=500)
+
 @login_required
 @user_passes_test(is_admin)
 def product_create(request):

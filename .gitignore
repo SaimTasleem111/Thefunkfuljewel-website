@@ -1,2 +1,21 @@
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Django database
+db.sqlite3
+
+# Collected static files
+staticfiles/
+
+# Media uploads
+media/
+
+# Environment variables
 .env
-/media/product/
+
+# Mac system file
+.DS_Store

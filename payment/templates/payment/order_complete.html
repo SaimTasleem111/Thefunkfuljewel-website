@@ -1,0 +1,84 @@
+{% extends "home/base.html" %}
+{% load static %}
+{% load humanize %}
+{% block title %}Order Complete - The Funkful Jewel{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="min-height: 70vh;">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <!-- Success Message Card -->
+      <div class="card shadow-lg border-0 text-center" style="border-radius: 20px; overflow: hidden;">
+        <div class="card-header py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+          <div class="mb-3">
+            <i class="fas fa-check-circle" style="font-size: 5rem; color: white;"></i>
+          </div>
+          <h2 class="text-white mb-2" style="font-weight: 700;">Your Order Has Been Completed!</h2>
+          <p class="text-white-50 mb-0">Thank you for your purchase</p>
+        </div>
+        
+        <div class="card-body p-5">
+          <!-- Display messages -->
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" style="border-radius: 10px;">
+                <i class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-circle{% endif %} mr-2"></i>
+                {{ message }}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          {% if order %}
+            <div class="alert alert-info" style="border-radius: 10px;">
+              <h5 class="font-weight-bold mb-3">
+                <i class="fas fa-receipt mr-2"></i>Order Details
+              </h5>
+              <div class="text-left">
+                <p class="mb-2"><strong>Order Number:</strong> {{ order.order_number }}</p>
+                <p class="mb-2"><strong>Order Date:</strong> {{ order.created_at|date:"F d, Y" }}</p>
+                <p class="mb-2"><strong>Status:</strong> 
+                  <span class="badge badge-{% if order.status == 'COMPLETED' %}success{% elif order.status == 'PENDING' %}warning{% else %}info{% endif %}">
+                    {{ order.get_status_display }}
+                  </span>
+                </p>
+                <p class="mb-0"><strong>Total Amount:</strong> 
+                  <span class="text-primary font-weight-bold" style="font-size: 1.2rem;">Rs. {{ order.total_price|floatformat:0|intcomma }}</span>
+                </p>
+              </div>
+            </div>
+          {% endif %}
+
+          <div class="mt-4 mb-4">
+            <p class="lead text-muted">
+              <i class="fas fa-envelope mr-2"></i>
+              We've sent a confirmation email to your registered email address.
+            </p>
+            <p class="text-muted">
+              Your order is being processed and will be shipped soon. You can track your order status from your account page.
+            </p>
+          </div>
+
+          <div class="d-flex gap-3 justify-content-center mt-5">
+            <a href="{% url 'account' %}" class="btn btn-outline-primary px-4 py-2" style="border-radius: 25px;">
+              <i class="fas fa-user mr-2"></i>View My Orders
+            </a>
+            <a href="{% url 'shop' %}" class="btn btn-primary px-4 py-2" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 25px;">
+              <i class="fas fa-shopping-bag mr-2"></i>Continue Shopping
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  }
+</style>
+{% endblock %}
+

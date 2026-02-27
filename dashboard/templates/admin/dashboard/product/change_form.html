@@ -1,0 +1,885 @@
+{% extends "admin/change_form.html" %}
+{% load static %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <style>
+        /* ============ PROFESSIONAL UI IMPROVEMENTS ============ */
+        
+        /* Wizard Container */
+        .wizard-container {
+            margin-bottom: 40px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 30px;
+        }
+        
+        /* Wizard Steps - Modern Design */
+        .wizard-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 25px 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+            position: relative;
+        }
+        
+        .wizard-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .wizard-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: 60%;
+            width: 80%;
+            height: 3px;
+            background: #e9ecef;
+            z-index: 0;
+            border-radius: 2px;
+            transition: all 0.4s ease;
+        }
+        
+        .wizard-step.active:not(:last-child)::after {
+            background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
+            box-shadow: 0 2px 4px rgba(0,123,255,0.3);
+        }
+        
+        .wizard-step.completed:not(:last-child)::after {
+            background: linear-gradient(90deg, #28a745 0%, #1e7e34 100%);
+        }
+        
+        .wizard-step-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #e9ecef;
+            color: #6c757d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-weight: 700;
+            font-size: 16px;
+            position: relative;
+            z-index: 3;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 3px solid transparent;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .wizard-step.active .wizard-step-circle {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            transform: scale(1.15);
+            box-shadow: 0 4px 12px rgba(0,123,255,0.4);
+            border-color: #ffffff;
+        }
+        
+        .wizard-step.completed .wizard-step-circle {
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(40,167,69,0.3);
+        }
+        
+        .wizard-step.completed .wizard-step-circle::after {
+            content: '✓';
+            position: absolute;
+            font-size: 20px;
+            color: white;
+        }
+        
+        .wizard-step-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+        
+        .wizard-step.active .wizard-step-label {
+            color: #007bff;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .wizard-step.completed .wizard-step-label {
+            color: #28a745;
+            font-weight: 600;
+        }
+        
+        /* Wizard Content */
+        .wizard-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        
+        .wizard-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Fieldset Styling */
+        .wizard-content fieldset {
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .wizard-content fieldset h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .wizard-content .form-row {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .wizard-content .form-row:hover {
+            background: #ffffff;
+            border-left-color: #007bff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .wizard-content .form-row label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+            display: block;
+            font-size: 14px;
+        }
+        
+        .wizard-content .form-row input[type="text"],
+        .wizard-content .form-row input[type="number"],
+        .wizard-content .form-row select,
+        .wizard-content .form-row textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: #ffffff;
+        }
+        
+        .wizard-content .form-row input[type="text"]:focus,
+        .wizard-content .form-row input[type="number"]:focus,
+        .wizard-content .form-row select:focus,
+        .wizard-content .form-row textarea:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+        
+        .wizard-content .form-row textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        /* SEO Content Card - Groups Description, Tags, Meta fields */
+        .seo-content-card {
+            background: #ffffff;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .seo-content-card:hover {
+            border-color: #007bff;
+            box-shadow: 0 4px 12px rgba(0,123,255,0.1);
+        }
+        
+        .seo-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .seo-card-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: #212529;
+        }
+        
+        .seo-card-body {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        /* SEO fields inside card */
+        .seo-content-card .seo-field {
+            margin-bottom: 0;
+            padding: 0;
+            background: transparent;
+            border: none;
+        }
+        
+        .seo-content-card .seo-field:hover {
+            background: transparent;
+            border-left: none;
+        }
+        
+        .seo-content-card .seo-field .field-wrapper {
+            padding: 0;
+        }
+        
+        /* AI Button - Professional Design - In Card Header */
+        .seo-card-header .ai-button-container {
+            margin: 0;
+            display: block;
+            width: auto;
+            padding: 0;
+        }
+        
+        .ai-button-container {
+            margin-bottom: 0;
+            display: block;
+            width: 100%;
+            padding: 0;
+        }
+        
+        .ai-generate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-generate-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .ai-generate-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .ai-generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .ai-generate-btn:active {
+            transform: translateY(0);
+        }
+        
+        .ai-generate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .ai-loading {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Navigation Buttons */
+        .wizard-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 2px solid #e9ecef;
+            background: #f8f9fa;
+            padding: 20px 30px;
+            margin-left: -30px;
+            margin-right: -30px;
+            margin-bottom: -30px;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+        }
+        
+        .wizard-btn {
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        
+        .wizard-btn-prev {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .wizard-btn-prev:hover:not(:disabled) {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108,117,125,0.4);
+        }
+        
+        .wizard-btn-next {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+        }
+        
+        .wizard-btn-next:hover {
+            background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,123,255,0.4);
+        }
+        
+        .wizard-btn-save {
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            color: white;
+        }
+        
+        .wizard-btn-save:hover {
+            background: linear-gradient(135deg, #218838 0%, #155724 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(40,167,69,0.4);
+        }
+        
+        .wizard-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        /* Help Text Styling */
+        .wizard-content .help {
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 6px;
+            font-style: italic;
+        }
+        
+        /* Error Styling */
+        .wizard-content .errorlist {
+            margin-top: 8px;
+            padding: 0;
+            list-style: none;
+        }
+        
+        .wizard-content .errorlist li {
+            color: #dc3545;
+            font-size: 13px;
+            padding: 6px 10px;
+            background: #f8d7da;
+            border-left: 3px solid #dc3545;
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+        
+        /* Field Wrapper */
+        .field-wrapper {
+            width: 100%;
+        }
+        
+        /* Checkbox Styling */
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+        }
+        
+        .wizard-content input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #007bff;
+        }
+        
+        .wizard-content input[type="checkbox"] + label {
+            margin-bottom: 0;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        /* Readonly Fields */
+        .wizard-content .readonly {
+            padding: 10px 14px;
+            background: #e9ecef;
+            border-radius: 6px;
+            color: #6c757d;
+            font-style: italic;
+        }
+        
+        /* Category Checkbox Widget - Modern UI */
+        .category-checkbox-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 12px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        /* Hide default help text and plus sign */
+        .field-categories .help,
+        .field-categories .help-text,
+        .field-categories p.help {
+            display: none !important;
+        }
+        
+        /* Hide any related links/icons */
+        .field-categories .related-widget-wrapper .add-related,
+        .field-categories .related-widget-wrapper .change-related,
+        .field-categories .related-widget-wrapper .view-related {
+            display: none !important;
+        }
+        
+        .category-checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            background: #ffffff;
+            border-radius: 6px;
+            border: 2px solid #e9ecef;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .category-checkbox-item:hover {
+            border-color: #007bff;
+            background: #f0f7ff;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0,123,255,0.1);
+        }
+        
+        .category-checkbox-item.main-category {
+            font-weight: 600;
+            background: #f8f9fa;
+        }
+        
+        .category-checkbox-item.subcategory {
+            font-weight: 400;
+            color: #6c757d;
+        }
+        
+        .category-checkbox-input {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #007bff;
+        }
+        
+        .category-checkbox-label {
+            cursor: pointer;
+            user-select: none;
+            flex: 1;
+            margin: 0;
+            font-size: 14px;
+        }
+        
+        .category-checkbox-item input:checked + label {
+            color: #007bff;
+            font-weight: 600;
+        }
+        
+        .category-checkbox-item:has(input:checked) {
+            border-color: #007bff;
+            background: #e7f3ff;
+        }
+        
+        /* Fallback for browsers that don't support :has() */
+        .category-checkbox-item.checked {
+            border-color: #007bff;
+            background: #e7f3ff;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .wizard-steps {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .wizard-step:not(:last-child)::after {
+                display: none;
+            }
+            
+            .wizard-navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .wizard-btn {
+                width: 100%;
+            }
+            
+            .category-checkbox-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block field_sets %}
+    <div class="wizard-container">
+        <!-- Step Progress Indicator -->
+        <div class="wizard-steps">
+            <div class="wizard-step active" data-step="0">
+                <div class="wizard-step-circle">1</div>
+                <div class="wizard-step-label">Basic Info</div>
+            </div>
+            <div class="wizard-step" data-step="1">
+                <div class="wizard-step-circle">2</div>
+                <div class="wizard-step-label">Pricing & Stock</div>
+            </div>
+            <div class="wizard-step" data-step="2">
+                <div class="wizard-step-circle">3</div>
+                <div class="wizard-step-label">Media</div>
+            </div>
+            {% if inline_admin_formsets %}
+            <div class="wizard-step" data-step="3">
+                <div class="wizard-step-circle">4</div>
+                <div class="wizard-step-label">Product Images</div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Step Content -->
+        {% for fieldset in adminform %}
+            <div class="wizard-content {% if forloop.first %}active{% endif %}" data-step="{{ forloop.counter0 }}">
+                <fieldset class="module aligned {{ fieldset.classes }}">
+                    {% if fieldset.name %}<h2>{{ fieldset.name }}</h2>{% endif %}
+                    {% if fieldset.description %}
+                        <div class="description">{{ fieldset.description|safe }}</div>
+                    {% endif %}
+                    
+                    {% for line in fieldset %}
+                        {% for field in line %}
+                            {% if field.field.name == "description" and fieldset.name == "Basic Info" %}
+                                {# Start SEO Content Card #}
+                                <div class="seo-content-card">
+                                    <div class="seo-card-header">
+                                        <h3>📝 Content & SEO</h3>
+                                        <div class="ai-button-container">
+                                            <button type="button" id="ai-generate-btn" class="ai-generate-btn">
+                                                <span id="ai-btn-text">🤖 Generate with AI</span>
+                                                <span id="ai-btn-loading" class="ai-loading" style="display: none;"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="seo-card-body">
+                            {% endif %}
+                            
+                            <div class="form-row{% if field.errors %} errors{% endif %} field-{{ field.field.name }} {% if field.field.name == 'description' or field.field.name == 'tags' or field.field.name == 'meta_title' or field.field.name == 'meta_description' %}seo-field{% endif %}">
+                                <div class="field-wrapper">
+                                    {% if field.is_checkbox %}
+                                        <div class="checkbox-wrapper">
+                                            {{ field.field }}
+                                            {{ field.label_tag }}
+                                        </div>
+                                    {% else %}
+                                        {{ field.label_tag }}
+                                        
+                                        {% if field.is_readonly %}
+                                            <div class="readonly">{{ field.contents }}</div>
+                                        {% else %}
+                                            {{ field.field }}
+                                        {% endif %}
+                                    {% endif %}
+                                    
+                                    {% if field.field.help_text %}
+                                        <div class="help">{{ field.field.help_text|safe }}</div>
+                                    {% endif %}
+                                    {% if field.errors %}
+                                        <ul class="errorlist">
+                                            {% for error in field.errors %}
+                                                <li>{{ error }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            {% if field.field.name == "meta_description" and fieldset.name == "Basic Info" %}
+                                    </div>
+                                </div>
+                                {# End SEO Content Card #}
+                            {% endif %}
+                        {% endfor %}
+                    {% endfor %}
+                </fieldset>
+            </div>
+        {% endfor %}
+        
+        <!-- Navigation Buttons -->
+        <div class="wizard-navigation">
+            <button type="button" class="wizard-btn wizard-btn-prev" id="wizard-prev" disabled>← Previous</button>
+            <div>
+                <button type="button" class="wizard-btn wizard-btn-next" id="wizard-next">Next →</button>
+                <button type="submit" class="wizard-btn wizard-btn-save" id="wizard-save" name="_save" style="display: none;">Save Product</button>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block admin_change_form_document_ready %}
+    {{ block.super }}
+    <script>
+        (function($) {
+            $(document).ready(function() {
+                // Category checkbox styling - add checked class on change
+                $('.category-checkbox-input').on('change', function() {
+                    const item = $(this).closest('.category-checkbox-item');
+                    if ($(this).is(':checked')) {
+                        item.addClass('checked');
+                    } else {
+                        item.removeClass('checked');
+                    }
+                });
+                
+                // Initialize checked state
+                $('.category-checkbox-input:checked').each(function() {
+                    $(this).closest('.category-checkbox-item').addClass('checked');
+                });
+                
+                // Click anywhere on item to toggle checkbox
+                $('.category-checkbox-item').on('click', function(e) {
+                    if (e.target.type !== 'checkbox') {
+                        const checkbox = $(this).find('.category-checkbox-input');
+                        checkbox.prop('checked', !checkbox.prop('checked')).trigger('change');
+                    }
+                });
+                // Wizard Navigation
+                let currentStep = 0;
+                const totalSteps = $('.wizard-content').length;
+                const wizardContents = $('.wizard-content');
+                const wizardSteps = $('.wizard-step');
+                const prevBtn = $('#wizard-prev');
+                const nextBtn = $('#wizard-next');
+                const saveBtn = $('#wizard-save');
+                
+                function updateWizard() {
+                    // Hide all content
+                    wizardContents.removeClass('active');
+                    // Show current step
+                    wizardContents.eq(currentStep).addClass('active');
+                    
+                    // Update step indicators
+                    wizardSteps.removeClass('active completed');
+                    wizardSteps.each(function(index) {
+                        if (index < currentStep) {
+                            $(this).addClass('completed');
+                        } else if (index === currentStep) {
+                            $(this).addClass('active');
+                        }
+                    });
+                    
+                    // Update buttons
+                    prevBtn.prop('disabled', currentStep === 0);
+                    if (currentStep === totalSteps - 1) {
+                        nextBtn.hide();
+                        saveBtn.show();
+                    } else {
+                        nextBtn.show();
+                        saveBtn.hide();
+                    }
+                }
+                
+                prevBtn.on('click', function() {
+                    if (currentStep > 0) {
+                        currentStep--;
+                        updateWizard();
+                        $('html, body').animate({ scrollTop: 0 }, 300);
+                    }
+                });
+                
+                nextBtn.on('click', function() {
+                    // Validate current step before proceeding
+                    const currentContent = wizardContents.eq(currentStep);
+                    const requiredFields = currentContent.find('input[required], select[required], textarea[required]');
+                    let isValid = true;
+                    
+                    requiredFields.each(function() {
+                        if (!$(this).val()) {
+                            isValid = false;
+                            $(this).focus();
+                            alert('⚠️ Please fill in all required fields before proceeding.');
+                            return false;
+                        }
+                    });
+                    
+                    if (isValid && currentStep < totalSteps - 1) {
+                        currentStep++;
+                        updateWizard();
+                        $('html, body').animate({ scrollTop: 0 }, 300);
+                    }
+                });
+                
+                // Initialize wizard
+                updateWizard();
+                
+                // AI Generation
+                const aiBtn = $('#ai-generate-btn');
+                const aiBtnText = $('#ai-btn-text');
+                const aiBtnLoading = $('#ai-btn-loading');
+                
+                // Get field IDs
+                const nameField = $('#id_name');
+                const descriptionField = $('#id_description');
+                const tagsField = $('#id_tags');
+                const metaTitleField = $('#id_meta_title');
+                const metaDescriptionField = $('#id_meta_description');
+                
+                aiBtn.on('click', function() {
+                    const productTitle = nameField.val().trim();
+                    
+                    // Validate product title
+                    if (!productTitle) {
+                        alert('⚠️ Please enter a Product Title first!');
+                        nameField.focus();
+                        return;
+                    }
+                    
+                    // Disable button and show loading
+                    aiBtn.prop('disabled', true);
+                    aiBtnText.text('Generating...');
+                    aiBtnLoading.show();
+                    
+                    // Call API
+                    $.ajax({
+                        url: '/dashboard/product/generate-content/',
+                        method: 'POST',
+                        contentType: 'application/json',
+                        headers: {
+                            'X-CSRFToken': $('[name=csrfmiddlewaretoken]').val()
+                        },
+                        data: JSON.stringify({
+                            title: productTitle
+                        }),
+                        success: function(response) {
+                            if (response.success && response.data) {
+                                // Auto-fill form fields
+                                if (response.data.description) {
+                                    descriptionField.val(response.data.description);
+                                }
+                                if (response.data.tags) {
+                                    tagsField.val(response.data.tags);
+                                }
+                                if (response.data.meta_title) {
+                                    metaTitleField.val(response.data.meta_title);
+                                }
+                                if (response.data.meta_description) {
+                                    metaDescriptionField.val(response.data.meta_description);
+                                }
+                                
+                                // Show success message
+                                alert('✅ Content generated successfully! Review and edit as needed.');
+                            } else {
+                                alert('❌ Error: ' + (response.error || 'Failed to generate content'));
+                            }
+                        },
+                        error: function(xhr) {
+                            let errorMsg = 'Failed to generate content.';
+                            if (xhr.responseJSON && xhr.responseJSON.error) {
+                                errorMsg = xhr.responseJSON.error;
+                            } else if (xhr.status === 403) {
+                                errorMsg = 'Permission denied. Please ensure you are logged in.';
+                            } else if (xhr.status === 500) {
+                                errorMsg = 'Server error. Please try again later.';
+                            }
+                            alert('❌ ' + errorMsg);
+                        },
+                        complete: function() {
+                            // Re-enable button
+                            aiBtn.prop('disabled', false);
+                            aiBtnText.text('🤖 Generate with AI');
+                            aiBtnLoading.hide();
+                        }
+                    });
+                });
+            });
+        })(django.jQuery);
+    </script>
+{% endblock %}
+
+{% block inline_field_sets %}
+    {% if inline_admin_formsets %}
+        <div class="wizard-content" data-step="3">
+            {% for inline_admin_formset in inline_admin_formsets %}
+                {% include inline_admin_formset.opts.template %}
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block submit_buttons_bottom %}
+    {# Hide default submit buttons - using wizard navigation instead #}
+{% endblock %}
+
+{% block submit_buttons_top %}
+    {# Hide default submit buttons - using wizard navigation instead #}
+{% endblock %}
+

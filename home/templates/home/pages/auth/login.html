@@ -1,36 +1,110 @@
 {% extends "home/base.html" %}
 {% load static %}
-{% block title %}Login{% endblock %}
+{% block title %}Login - The Funkful Jewel{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-md-6">
-      <div class="card shadow-sm rounded-4">
-        <div class="card-header bg-primary text-white text-center">
-          <h3 class="mb-0">Login</h3>
+<div class="container py-5" style="min-height: 70vh;">
+  <div class="row justify-content-center align-items-center">
+    <div class="col-lg-5 col-md-7">
+      <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+        <div class="card-header text-center py-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+          <h2 class="text-white mb-0" style="font-weight: 600; font-size: 2rem;">
+            <i class="fas fa-user-circle mr-2"></i>Welcome Back
+          </h2>
+          <p class="text-white-50 mt-2 mb-0">Sign in to your account</p>
         </div>
-        <div class="card-body">
+        <div class="card-body p-5">
+          <!-- Display messages -->
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" style="border-radius: 10px;">
+                <i class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-circle{% endif %} mr-2"></i>
+                {{ message }}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+            {% endfor %}
+          {% endif %}
+
           <form method="post" novalidate>
             {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger" style="border-radius: 10px;">
+                <i class="fas fa-exclamation-triangle mr-2"></i>
+                {{ form.non_field_errors }}
+              </div>
+            {% endif %}
+
             {% for field in form %}
-            <div class="mb-3">
-              <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+            <div class="form-group mb-4">
+              <label for="{{ field.id_for_label }}" class="form-label font-weight-bold" style="color: #333; font-size: 0.95rem;">
+                {{ field.label }}
+              </label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text bg-light border-right-0" style="border-radius: 8px 0 0 8px;">
+                    <i class="fas fa-{% if field.name == 'username' %}user{% else %}lock{% endif %} text-muted"></i>
+                  </span>
+                </div>
               {{ field }}
+                <style>
+                  #{{ field.id_for_label }} {
+                    border-left: none;
+                    border-radius: 0 8px 8px 0;
+                    padding: 12px 15px;
+                    border: 1px solid #dee2e6;
+                  }
+                  #{{ field.id_for_label }}:focus {
+                    border-color: #667eea;
+                    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+                  }
+                </style>
+              </div>
+              {% if field.errors %}
+                <div class="text-danger small mt-1">
+                  {% for error in field.errors %}
+                    <div><i class="fas fa-times-circle mr-1"></i>{{ error }}</div>
+                  {% endfor %}
+                </div>
+              {% endif %}
               {% if field.help_text %}
-              <small id="emailHelp" class="form-text text-muted">{{ field.help_text }}</small>
+              <small class="form-text text-muted">{{ field.help_text }}</small>
               {% endif %}
             </div>
             {% endfor %}
 
-            <div class="d-grid text-center">
-              <button type="submit" class="btn btn-primary btn-lg">Login</button>
+            <div class="form-group mb-4">
+              <button type="submit" class="btn btn-primary btn-block py-3 font-weight-bold" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 8px; font-size: 1.1rem; letter-spacing: 0.5px;">
+                <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+              </button>
             </div>
 
+            <div class="text-center mt-4">
+              <p class="mb-0" style="color: #6c757d;">
+                Don't have an account? 
+                <a href="{% url 'register' %}" style="color: #667eea; font-weight: 600; text-decoration: none;">
+                  <i class="fas fa-user-plus mr-1"></i>Create Account
+                </a>
+              </p>
+            </div>
           </form>
         </div>
       </div>
     </div>
   </div>
 </div>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  }
+  .card {
+    transition: transform 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+  }
+</style>
 {% endblock %}

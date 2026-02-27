@@ -1,6 +1,66 @@
 {% extends "home/base.html" %} 
 {% load static %} 
-{% block title %}Blog{%endblock%} 
+
+{% block title %}Blog | Jewelry Tips & Style Guide – The Funkful Jewel{% endblock %}
+{% block meta_description %}
+  <meta name="description" content="Discover jewelry care tips, styling guides, and latest trends from The Funkful Jewel. Learn how to care for your waterproof jewelry and stay stylish." />
+{% endblock %}
+{% block meta_keywords %}
+  <meta name="keywords" content="jewelry blog, jewelry care tips, jewelry styling, waterproof jewelry care, jewelry trends, The Funkful Jewel blog" />
+{% endblock %}
+
+{% block head %}
+  <!-- 🔗 Canonical URL -->
+  <link rel="canonical" href="{{ request.build_absolute_uri }}" />
+
+  <!-- 🧷 Open Graph Tags -->
+  {% block og_tags %}
+    <meta property="og:title" content="Blog | Jewelry Tips & Style Guide – The Funkful Jewel">
+    <meta property="og:description" content="Discover jewelry care tips, styling guides, and latest trends from The Funkful Jewel.">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'home/images/banner_main.jpg' %}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="The Funkful Jewel">
+  {% endblock %}
+
+  <!-- 🧭 BreadcrumbList Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'home' %}"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "{{ request.build_absolute_uri }}"
+      }
+    ]
+  }
+  </script>
+
+  <!-- 📰 CollectionPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Blog | The Funkful Jewel",
+    "description": "Jewelry care tips, styling guides, and latest trends",
+    "url": "{{ request.build_absolute_uri }}",
+    "publisher": {
+      "@type": "Organization",
+      "name": "The Funkful Jewel"
+    }
+  }
+  </script>
+{% endblock %}
+
 {% block content %}
 <div
   class="hero-wrap hero-bread"

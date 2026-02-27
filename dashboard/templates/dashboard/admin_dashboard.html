@@ -241,9 +241,12 @@
                         >
                             <thead>
                                 <tr>
-                                    <th scope="col">Sno</th>
-                                    <th scope="col">Order</th>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Order Number</th>
+                                    <th scope="col">Customer</th>
+                                    <th scope="col">Total</th>
                                     <th scope="col">Status</th>
+                                    <th scope="col">Date</th>
                                     <th scope="col">Action</th>
                                 </tr>
                             </thead>
@@ -252,8 +255,23 @@
                                 {% for orders in data.recent_orders %}
                                         <tr>
                                             <td scope="row">{{ forloop.counter }}</td>
-                                            <td>{{ orders.order_number }}</td>
-                                            <td>{{ orders.status }}</td>
+                                            <td><strong>{{ orders.order_number }}</strong></td>
+                                            <td>
+                                                {% if orders.user %}
+                                                    {{ orders.user.get_full_name|default:orders.user.username }}
+                                                {% elif orders.address %}
+                                                    {{ orders.address.first_name }} {{ orders.address.last_name }}
+                                                {% else %}
+                                                    Guest
+                                                {% endif %}
+                                            </td>
+                                            <td><strong>Rs. {{ orders.total_price|floatformat:0|intcomma }}</strong></td>
+                                            <td>
+                                                <span class="badge badge-{% if orders.status == 'COMPLETED' %}success{% elif orders.status == 'PENDING' %}warning{% elif orders.status == 'CANCELLED' %}danger{% elif orders.status == 'PROCESSING' %}info{% else %}secondary{% endif %}">
+                                                    {{ orders.get_status_display }}
+                                                </span>
+                                            </td>
+                                            <td>{{ orders.created_at|date:"M d, Y" }}</td>
                                             <td>
                                                 <a href="{% url 'order_details' orders.order_uuid %}" class="btn btn-sm btn-view" title="View Order"><i class="fas fa-eye"></i></a> 
                                             </td>

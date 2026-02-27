@@ -45,6 +45,7 @@ urlpatterns = [
     path('product/data/', views.ProductList.as_view(), name='product_list_data'),   # JSON Data
     path('product/<int:pk>/update/', views.product_update, name='product_update'),
     path('product/<int:pk>/delete/', views.product_delete, name='product_delete'),
+    path('product/generate-content/', views.generate_product_content, name='generate_product_content'),  # AI Generation API
     ### Product Section End ###
     
     ### Orders Section ###

@@ -1,366 +1,204 @@
-{% extends "home/base.html" %} 
-{% load static %} 
-{% block title %}Product Detail{%endblock%} 
-{% block content %}
-<div
-  class="hero-wrap hero-bread"
-  style="background-image: url('{% static "home/images/bg_6.jpg" %}')"
->
-  <div class="container">
-    <div
-      class="row no-gutters slider-text align-items-center justify-content-center"
-    >
-      <div class="col-md-9 ftco-animate text-center">
-        <p class="breadcrumbs">
-          <span class="mr-2"><a href="index.html">Home</a></span>
-          <span>Shop</span>
-        </p>
-        <h1 class="mb-0 bread">Shop</h1>
-      </div>
-    </div>
-  </div>
-</div>
+{% extends "home/base.html" %}
+{% load static %}
 
-<section class="ftco-section">
+{# 🧠 Dynamic SEO Head Section #}
+{% block head %}
+  <title>{{ product.meta_title|default:product.name }} | Buy {{ product.name }} – The Funkful Jewel</title>
+  <meta name="description" content="{{ product.meta_description|default:product.description|truncatewords:25 }}">
+  <meta name="keywords" content="{{ product.tags|default:'waterproof jewelry, luxury jewelry, gold plated jewelry, The Funkful Jewel, Pakistan accessories, tarnish free jewelry, elegant necklaces, premium rings' }}">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="The Funkful Jewel">
+
+  <!-- 🧷 Open Graph (Facebook / Instagram / WhatsApp) -->
+  {% block og_tags %}
+    <meta property="og:title" content="{{ product.meta_title|default:product.name }}">
+    <meta property="og:description" content="{{ product.meta_description|default:product.description|truncatewords:25 }}">
+    <meta property="og:image" content="{{ request.build_absolute_uri|slice:':-1' }}{{ product.image.url }}">
+    <meta property="og:type" content="product">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:site_name" content="The Funkful Jewel">
+  {% endblock %}
+
+  <!-- 🔗 Canonical URL -->
+  <link rel="canonical" href="{{ request.build_absolute_uri }}" />
+
+  <!-- 🐦 Twitter Cards -->
+  {% block twitter_tags %}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ product.meta_title|default:product.name }}">
+    <meta name="twitter:description" content="{{ product.meta_description|default:product.description|truncatewords:25 }}">
+    <meta name="twitter:image" content="{{ request.build_absolute_uri|slice:':-1' }}{{ product.image.url }}">
+  {% endblock %}
+
+  <!-- 🧩 Structured Data for Google Product Rich Snippet -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": "{{ product.name }}",
+    "image": [
+      "{{ request.build_absolute_uri|slice:':-1' }}{{ product.image.url }}"
+      {% if gallery_images %}{% for gallery_img in gallery_images %},"{{ request.build_absolute_uri|slice:':-1' }}{{ gallery_img.image.url }}"{% endfor %}{% endif %}
+    ],
+    "description": "{{ product.description|striptags|truncatewords:40 }}",
+    "brand": {
+      "@type": "Brand",
+      "name": "The Funkful Jewel"
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": "{{ request.build_absolute_uri }}",
+      "priceCurrency": "PKR",
+      "price": "{{ product.price|floatformat:0 }}",
+      "availability": "{% if product.quantity > 0 %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+      "seller": {
+        "@type": "Organization",
+        "name": "The Funkful Jewel"
+      }
+    }
+  }
+  </script>
+
+  <!-- 🧭 BreadcrumbList Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'home' %}"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Shop",
+        "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'shop' %}"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "{{ product.name }}",
+        "item": "{{ request.build_absolute_uri }}"
+      }
+    ]
+  }
+  </script>
+{% endblock %}
+
+{% block content %}
+
+<!-- 🌟 PRODUCT HERO -->
+<section class="hero-wrap hero-bread" 
+  style="background-image: url('{% static "home/images/banner_main.jpg" %}'); background-size: cover; background-position: center;">
+  <div class="container text-center py-5">
+    <h1 class="mb-3" style="color:white; font-weight:700;">{{ product.name }}</h1>
+  </div>
+</section>
+
+<!-- 💎 PRODUCT DETAILS -->
+<section class="ftco-section bg-light">
   <div class="container">
     <div class="row">
-      <div class="col-lg-6 mb-5 ftco-animate">
-    		<a href="#" class="image-popup prod-img-bg"><img src="{{product.image.url}}" class="img-fluid" alt="{{product.name}}"></a>
-    	</div>
-      <div class="col-lg-6 product-details pl-md-5 ftco-animate">
-        <h3>{{product.name | upper}}</h3>
-        <div class="rating d-flex">
-          <p class="text-left mr-4">
-            <a href="#" class="mr-2">5.0</a>
-            <a href="#"><span class="ion-ios-star-outline"></span></a>
-            <a href="#"><span class="ion-ios-star-outline"></span></a>
-            <a href="#"><span class="ion-ios-star-outline"></span></a>
-            <a href="#"><span class="ion-ios-star-outline"></span></a>
-            <a href="#"><span class="ion-ios-star-outline"></span></a>
-          </p>
-          <p class="text-left mr-4">
-            <a href="#" class="mr-2" style="color: #000"
-              >100 <span style="color: #bbb">Rating</span></a
-            >
-          </p>
-          <p class="text-left">
-            <a href="#" class="mr-2" style="color: #000"
-              >500 <span style="color: #bbb">Sold</span></a
-            >
-          </p>
+      
+      <!-- 🖼 Product Image Gallery -->
+      <div class="col-lg-6 mb-5 text-center ftco-animate">
+        <!-- Main Product Image -->
+        <div class="product-main-image mb-3">
+          <img 
+            id="main-product-image"
+            src="{{ product.image.url }}" 
+            alt="{{ product.name }} – Waterproof & Tarnish-Free Jewelry by The Funkful Jewel" 
+            class="img-fluid" 
+            style="max-height:500px; border-radius:10px; cursor: pointer;" 
+            loading="lazy"
+          >
         </div>
-        <p class="price"><span>${{product.price}}</span></p>
-        <p>
-          {{product.description}}
-        </p>
-        <div class="row mt-4">
-          <div class="col-md-6">
-            <div class="form-group d-flex">
-              <div class="select-wrap">
-                <div class="icon"><span class="ion-ios-arrow-down"></span></div>
-                <select name="" id="" class="form-control">
-                  <option value="">Small</option>
-                  <option value="">Medium</option>
-                  <option value="">Large</option>
-                  <option value="">Extra Large</option>
-                </select>
-              </div>
-            </div>
-          </div>
-          <div class="w-100"></div>
-          <div class="input-group col-md-6 d-flex mb-3">
-            <span class="input-group-btn mr-2">
-              <button
-                type="button"
-                class="quantity-left-minus btn"
-                data-type="minus"
-                data-field=""
-              >
-                <i class="ion-ios-remove"></i>
-              </button>
-            </span>
-            <input
-              type="text"
-              id="quantity"
-              name="quantity"
-              class="quantity form-control input-number"
-              value="1"
-              min="1"
-              max="100"
-            />
-            <span class="input-group-btn ml-2">
-              <button
-                type="button"
-                class="quantity-right-plus btn"
-                data-type="plus"
-                data-field=""
-              >
-                <i class="ion-ios-add"></i>
-              </button>
-            </span>
-          </div>
-          <div class="w-100"></div>
-          <div class="col-md-12">
-            <p style="color: #000">{{product.quantity}} piece available</p>
-          </div>
+        
+        <!-- Gallery Thumbnails (if gallery images exist) -->
+        {% if gallery_images %}
+        <div class="product-gallery-thumbnails d-flex justify-content-center gap-2 flex-wrap">
+          <!-- Main image thumbnail -->
+          <img 
+            src="{{ product.image.url }}" 
+            alt="{{ product.name }} – Main Image" 
+            class="gallery-thumbnail active"
+            style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 2px solid #b48a2c;"
+            onclick="changeMainImage('{{ product.image.url }}', '{{ product.name }} – Waterproof & Tarnish-Free Jewelry by The Funkful Jewel')"
+          >
+          <!-- Gallery image thumbnails -->
+          {% for gallery_img in gallery_images %}
+          <img 
+            src="{{ gallery_img.image.url }}" 
+            alt="{{ gallery_img.get_alt_text }}" 
+            class="gallery-thumbnail"
+            style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 2px solid #dee2e6; transition: all 0.3s;"
+            onmouseover="this.style.borderColor='#b48a2c'"
+            onmouseout="this.style.borderColor='#dee2e6'"
+            onclick="changeMainImage('{{ gallery_img.image.url }}', '{{ gallery_img.get_alt_text }}')"
+          >
+          {% endfor %}
         </div>
-        <p>
-          <a href="{% url 'add_product_to_cart' product.id %}" class="btn btn-black py-3 px-5 mr-2"
-            >Add to Cart</a
-          ><a href="cart.html" class="btn btn-primary py-3 px-5">Buy now</a>
-        </p>
+        {% endif %}
       </div>
-    </div>
+      
+      <script>
+        function changeMainImage(imageUrl, altText) {
+          const mainImg = document.getElementById('main-product-image');
+          mainImg.src = imageUrl;
+          mainImg.alt = altText;
+          // Update active thumbnail
+          document.querySelectorAll('.gallery-thumbnail').forEach(thumb => {
+            thumb.style.borderColor = '#dee2e6';
+          });
+          event.target.style.borderColor = '#b48a2c';
+        }
+      </script>
 
-    <div class="row mt-5">
-      <div class="col-md-12 nav-link-wrap">
-        <div
-          class="nav nav-pills d-flex text-center"
-          id="v-pills-tab"
-          role="tablist"
-          aria-orientation="vertical"
-        >
-          <a
-            class="nav-link ftco-animate active mr-lg-1"
-            id="v-pills-1-tab"
-            data-toggle="pill"
-            href="#v-pills-1"
-            role="tab"
-            aria-controls="v-pills-1"
-            aria-selected="true"
-            >Description</a
-          >
+      <!-- 🛍 Product Info -->
+      <div class="col-lg-6 ftco-animate">
+        <h2 style="font-weight:700;">{{ product.name }}</h2>
+        <p class="price mt-3" style="font-size:1.6rem; color:#b48a2c; font-weight:600;">
+          PKR {{ product.price|floatformat:0 }}
+        </p>
 
-          <a
-            class="nav-link ftco-animate mr-lg-1"
-            id="v-pills-2-tab"
-            data-toggle="pill"
-            href="#v-pills-2"
-            role="tab"
-            aria-controls="v-pills-2"
-            aria-selected="false"
-            >Manufacturer</a
-          >
+        {% if product.categories.all %}
+          <p><strong>Categories:</strong> 
+            {% for category in product.categories.all %}
+              <span class="badge badge-secondary">{{ category.name }}</span>{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+          </p>
+        {% endif %}
 
-          <a
-            class="nav-link ftco-animate"
-            id="v-pills-3-tab"
-            data-toggle="pill"
-            href="#v-pills-3"
-            role="tab"
-            aria-controls="v-pills-3"
-            aria-selected="false"
-            >Reviews</a
-          >
+        {% if product.description %}
+          <p style="color:#555;">{{ product.description }}</p>
+        {% else %}
+          <p style="color:#555;">Elegant and tarnish-free jewelry designed to shine every day.</p>
+        {% endif %}
+
+        <div class="mt-4 d-flex gap-2">
+          <a href="{% url 'add_product_to_cart' product.id %}" 
+             class="btn px-4 py-2" 
+             style="background:#b48a2c; color:white; border-radius:30px; font-weight:600;">
+            Add to Cart
+          </a>
+          <a href="{% url 'shop' %}" 
+             class="btn px-4 py-2" 
+             style="background:#000; color:white; border-radius:30px; font-weight:600;">
+            Back to Shop
+          </a>
         </div>
-      </div>
-      <div class="col-md-12 tab-wrap">
-        <div class="tab-content bg-light" id="v-pills-tabContent">
-          <div
-            class="tab-pane fade show active"
-            id="v-pills-1"
-            role="tabpanel"
-            aria-labelledby="day-1-tab"
-          >
-            <div class="p-4">
-              <h3 class="mb-4">Nike Free RN 2019 iD</h3>
-              <p>
-                On her way she met a copy. The copy warned the Little Blind
-                Text, that where it came from it would have been rewritten a
-                thousand times and everything that was left from its origin
-                would be the word "and" and the Little Blind Text should turn
-                around and return to its own, safe country. But nothing the copy
-                said could convince her and so it didn’t take long until a few
-                insidious Copy Writers ambushed her, made her drunk with Longe
-                and Parole and dragged her into their agency, where they abused
-                her for their.
-              </p>
-            </div>
-          </div>
 
-          <div
-            class="tab-pane fade"
-            id="v-pills-2"
-            role="tabpanel"
-            aria-labelledby="v-pills-day-2-tab"
-          >
-            <div class="p-4">
-              <h3 class="mb-4">Manufactured By Nike</h3>
-              <p>
-                On her way she met a copy. The copy warned the Little Blind
-                Text, that where it came from it would have been rewritten a
-                thousand times and everything that was left from its origin
-                would be the word "and" and the Little Blind Text should turn
-                around and return to its own, safe country. But nothing the copy
-                said could convince her and so it didn’t take long until a few
-                insidious Copy Writers ambushed her, made her drunk with Longe
-                and Parole and dragged her into their agency, where they abused
-                her for their.
-              </p>
-            </div>
-          </div>
-          <div
-            class="tab-pane fade"
-            id="v-pills-3"
-            role="tabpanel"
-            aria-labelledby="v-pills-day-3-tab"
-          >
-            <div class="row p-4">
-              <div class="col-md-7">
-                <h3 class="mb-4">23 Reviews</h3>
-                <div class="review">
-                  <div
-                    class="user-img"
-                    style="background-image: url('{% static 'home/images/person_1.jpg' %}')"
-                  ></div>
-                  <div class="desc">
-                    <h4>
-                      <span class="text-left">Jacob Webb</span>
-                      <span class="text-right">14 March 2018</span>
-                    </h4>
-                    <p class="star">
-                      <span>
-                        <i class="ion-ios-star-outline"></i>
-                        <i class="ion-ios-star-outline"></i>
-                        <i class="ion-ios-star-outline"></i>
-                        <i class="ion-ios-star-outline"></i>
-                        <i class="ion-ios-star-outline"></i>
-                      </span>
-                      <span class="text-right"
-                        ><a href="#" class="reply"><i class="icon-reply"></i></a
-                      ></span>
-                    </p>
-                    <p>
-                      When she reached the first hills of the Italic Mountains,
-                      she had a last view back on the skyline of her hometown
-                      Bookmarksgrov
-                    </p>
-                  </div>
-                </div>
-                <div class="review">
-                  <div
-                    class="user-img"
-                    style="background-image: url('{% static 'home/images/person_2.jpg' %}')"
-                  ></div>
-                  <div class="desc">
-                    <h4>
-                      <span class="text-left">Jacob Webb</span>
-                      <span class="text-right">14 March 2018</span>
-                    </h4>
-                    <p class="star">
-                      <span>
-                        <i class="ion-ios-star-outline"></i>
-                        <i class="ion-ios-star-outline"></i>
-                        <i class="ion-ios-star-outline"></i>
-                        <i class="ion-ios-star-outline"></i>
-                        <i class="ion-ios-star-outline"></i>
-                      </span>
-                      <span class="text-right"
-                        ><a href="#" class="reply"><i class="icon-reply"></i></a
-                      ></span>
-                    </p>
-                    <p>
-                      When she reached the first hills of the Italic Mountains,
-                      she had a last view back on the skyline of her hometown
-                      Bookmarksgrov
-                    </p>
-                  </div>
-                </div>
-                <div class="review">
-                  <div
-                    class="user-img"
-                    style="background-image: url('{% static 'home/images/person_3.jpg' %}')"
-                  ></div>
-                  <div class="desc">
-                    <h4>
-                      <span class="text-left">Jacob Webb</span>
-                      <span class="text-right">14 March 2018</span>
-                    </h4>
-                    <p class="star">
-                      <span>
-                        <i class="ion-ios-star-outline"></i>
-                        <i class="ion-ios-star-outline"></i>
-                        <i class="ion-ios-star-outline"></i>
-                        <i class="ion-ios-star-outline"></i>
-                        <i class="ion-ios-star-outline"></i>
-                      </span>
-                      <span class="text-right"
-                        ><a href="#" class="reply"><i class="icon-reply"></i></a
-                      ></span>
-                    </p>
-                    <p>
-                      When she reached the first hills of the Italic Mountains,
-                      she had a last view back on the skyline of her hometown
-                      Bookmarksgrov
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="rating-wrap">
-                  <h3 class="mb-4">Give a Review</h3>
-                  <p class="star">
-                    <span>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      (98%)
-                    </span>
-                    <span>20 Reviews</span>
-                  </p>
-                  <p class="star">
-                    <span>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      (85%)
-                    </span>
-                    <span>10 Reviews</span>
-                  </p>
-                  <p class="star">
-                    <span>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      (98%)
-                    </span>
-                    <span>5 Reviews</span>
-                  </p>
-                  <p class="star">
-                    <span>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      (98%)
-                    </span>
-                    <span>0 Reviews</span>
-                  </p>
-                  <p class="star">
-                    <span>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      <i class="ion-ios-star-outline"></i>
-                      (98%)
-                    </span>
-                    <span>0 Reviews</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <hr class="my-4">
+
+        <p style="font-size:1rem; color:#666;">
+          💎 Tarnish-Free | 💧 Waterproof | 🚚 Cash on Delivery Available
+        </p>
       </div>
     </div>
   </div>
 </section>
+
 {% endblock %}

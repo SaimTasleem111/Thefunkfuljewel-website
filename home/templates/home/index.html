@@ -1,655 +1,475 @@
-{% extends "home/base.html" %} 
+{% extends "home/base.html" %}
 {% load static %}
-{% block title %}Home{% endblock %} 
+
+{% block title %}Home | The Funkful Jewel – Waterproof, Tarnish-Free Luxury Jewelry{% endblock %}
+{% block meta_description %}
+  <meta name="description" content="Discover waterproof, tarnish-free jewelry in Pakistan. Shop elegant rings, necklaces, earrings, and bracelets designed for everyday luxury." />
+{% endblock %}
+
+{% block head %}
+  <!-- 🔗 Canonical URL -->
+  <link rel="canonical" href="{{ request.build_absolute_uri }}" />
+
+  <!-- 🏢 Organization Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "The Funkful Jewel",
+    "url": "{{ request.scheme }}://{{ request.get_host }}",
+    "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'home/images/favicon.png' %}",
+    "description": "Luxury waterproof and tarnish-free jewelry for women in Pakistan. Elegant rings, necklaces, earrings, and bracelets designed for everyday beauty.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "PK",
+      "addressLocality": "Pakistan"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "Customer Service",
+      "availableLanguage": ["English", "Urdu"]
+    },
+    "sameAs": [
+      "https://www.facebook.com/thefunkfuljewel",
+      "https://www.instagram.com/thefunkfuljewel"
+    ]
+  }
+  </script>
+
+  <!-- 🏪 LocalBusiness Schema (if applicable) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "The Funkful Jewel",
+    "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'home/images/banner_main.jpg' %}",
+    "description": "Online jewelry store specializing in waterproof, tarnish-free luxury jewelry in Pakistan.",
+    "url": "{{ request.scheme }}://{{ request.get_host }}",
+    "priceRange": "PKR 1000 - PKR 50000",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "PK"
+    },
+    "paymentAccepted": "Cash on Delivery, Credit Card, Debit Card",
+    "currenciesAccepted": "PKR"
+  }
+  </script>
+{% endblock %}
+
 {% block content %}
-    <section id="home-section" class="hero">
-    <div class="home-slider owl-carousel">
-        <div class="slider-item js-fullheight">
-        <div class="overlay"></div>
-        <div class="container-fluid p-0">
-            <div
-            class="row d-md-flex no-gutters slider-text align-items-center justify-content-end"
-            data-scrollax-parent="true"
-            >
-            <img
-                class="one-third order-md-last img-fluid"
-                src="{% static 'home/images/bg_1.png' %}"
-                alt=""
-            />
-            <div
-                class="one-forth d-flex align-items-center ftco-animate"
-                data-scrollax=" properties: { translateY: '70%' }"
-            >
-                <div class="text">
-                <span class="subheading">#New Arrival</span>
-                <div class="horizontal">
-                    <h1 class="mb-4 mt-3">Shoes Collection 2019</h1>
-                    <p class="mb-4">
-                    A small river named Duden flows by their place and supplies it
-                    with the necessary regelialia. It is a paradisematic country.
-                    </p>
 
-                    <p><a href="#" class="btn-custom">Discover Now</a></p>
-                </div>
-                </div>
-            </div>
-            </div>
-        </div>
-        </div>
+<!-- 🌟 HERO BANNER -->
+<section 
+  id="home-section" 
+  class="hero" 
+  style="
+    position: relative;
+    height: 90vh;
+    background-image: url('{% static "home/images/banner_main.jpg" %}');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+">
+  <!-- Dark overlay for readability -->
+  <div style="
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.35);
+  "></div>
 
-        <div class="slider-item js-fullheight">
-        <div class="overlay"></div>
-        <div class="container-fluid p-0">
-            <div
-            class="row d-flex no-gutters slider-text align-items-center justify-content-end"
-            data-scrollax-parent="true"
-            >
-            <img
-                class="one-third order-md-last img-fluid"
-                src="{% static 'home/images/bg_2.png' %}"
-                alt=""
-            />
-            <div
-                class="one-forth d-flex align-items-center ftco-animate"
-                data-scrollax=" properties: { translateY: '70%' }"
-            >
-                <div class="text">
-                <span class="subheading">#New Arrival</span>
-                <div class="horizontal">
-                    <h1 class="mb-4 mt-3">New Shoes Winter Collection</h1>
-                    <p class="mb-4">
-                    A small river named Duden flows by their place and supplies it
-                    with the necessary regelialia. It is a paradisematic country.
-                    </p>
+  <!-- Centered Text -->
+  <div class="container h-100 d-flex flex-column justify-content-center align-items-center text-center" style="position: relative; z-index: 2;">
+    <h1 style="font-size: 3rem; font-weight: 700; color: #fff; letter-spacing: 1px;">
+      Everyday, Tarnish-Free, Waterproof Pieces
+    </h1>
+    <p style="font-size: 1.25rem; color: #f5f5f5; margin-top: 10px;">
+      Luxury jewelry made to shine — elegant, effortless, and timeless.
+    </p>
+    <a href="{% url 'shop' %}" 
+       style="margin-top: 20px; background: #d8b75f; color: white; padding: 12px 32px; border-radius: 30px; text-decoration: none; font-weight: 600; transition: all 0.3s;">
+       Shop Now
+    </a>
+  </div>
+</section>
 
-                    <p><a href="#" class="btn-custom">Discover Now</a></p>
-                </div>
-                </div>
-            </div>
-            </div>
+
+<!-- 💎 LUXURY SERVICE SECTION -->
+<section class="ftco-section ftco-no-pt ftco-no-pb">
+  <div class="container">
+    <div class="row no-gutters ftco-services">
+      <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
+        <div class="media block-6 services p-4 py-md-5">
+          <div class="icon d-flex justify-content-center align-items-center mb-4">
+            <span class="flaticon-bag"></span>
+          </div>
+          <div class="media-body">
+            <h3 class="heading">Free Shipping</h3>
+            <p>Enjoy free shipping across Pakistan on orders above Rs.3,000 — luxury delivered to your doorstep.</p>
+          </div>
         </div>
+      </div>
+
+      <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
+        <div class="media block-6 services p-4 py-md-5">
+          <div class="icon d-flex justify-content-center align-items-center mb-4">
+            <span class="flaticon-customer-service"></span>
+          </div>
+          <div class="media-body">
+            <h3 class="heading">Customer Support</h3>
+            <p>Our jewelry experts are available 24/7 to assist you via WhatsApp or email — before and after your purchase.</p>
+          </div>
         </div>
+      </div>
+
+      <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
+        <div class="media block-6 services p-4 py-md-5">
+          <div class="icon d-flex justify-content-center align-items-center mb-4">
+            <span class="flaticon-payment-security"></span>
+          </div>
+          <div class="media-body">
+            <h3 class="heading">Secure Payments</h3>
+            <p>All transactions are encrypted and 100% secure — shop confidently knowing your details are safe.</p>
+          </div>
+        </div>
+      </div>
     </div>
-    </section>
+  </div>
+</section>
 
-    <section class="ftco-section ftco-no-pt ftco-no-pb">
-    <div class="container">
-        <div class="row no-gutters ftco-services">
-        <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
-            <div class="media block-6 services p-4 py-md-5">
-            <div
-                class="icon d-flex justify-content-center align-items-center mb-4"
-            >
-                <span class="flaticon-bag"></span>
-            </div>
-            <div class="media-body">
-                <h3 class="heading">Free Shipping</h3>
-                <p>
-                Far far away, behind the word mountains, far from the countries
-                Vokalia and Consonantia, there live the blind texts.
-                </p>
-            </div>
-            </div>
-        </div>
-        <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
-            <div class="media block-6 services p-4 py-md-5">
-            <div
-                class="icon d-flex justify-content-center align-items-center mb-4"
-            >
-                <span class="flaticon-customer-service"></span>
-            </div>
-            <div class="media-body">
-                <h3 class="heading">Support Customer</h3>
-                <p>
-                Far far away, behind the word mountains, far from the countries
-                Vokalia and Consonantia, there live the blind texts.
-                </p>
-            </div>
-            </div>
-        </div>
-        <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
-            <div class="media block-6 services p-4 py-md-5">
-            <div
-                class="icon d-flex justify-content-center align-items-center mb-4"
-            >
-                <span class="flaticon-payment-security"></span>
-            </div>
-            <div class="media-body">
-                <h3 class="heading">Secure Payments</h3>
-                <p>
-                Far far away, behind the word mountains, far from the countries
-                Vokalia and Consonantia, there live the blind texts.
-                </p>
-            </div>
-            </div>
-        </div>
-        </div>
+
+<!-- ✨ NEW ARRIVALS SECTION -->
+<section class="ftco-section bg-light">
+  <div class="container">
+    <div class="row justify-content-center mb-3 pb-3">
+      <div class="col-md-12 heading-section text-center ftco-animate">
+        <h2 class="mb-4">New Pieces</h2>
+        <p>Discover our latest elegant, waterproof, and tarnish-free jewelry designed for everyday beauty.</p>
+      </div>
     </div>
-    </section>
+  </div>
 
-    <section class="ftco-section bg-light">
-    <div class="container">
-        <div class="row justify-content-center mb-3 pb-3">
-        <div class="col-md-12 heading-section text-center ftco-animate">
-            <h2 class="mb-4">New Shoes Arrival</h2>
-            <p>
-            Far far away, behind the word mountains, far from the countries
-            Vokalia and Consonantia
+  <!-- 🛍️ Dynamic Product Display -->
+  <div class="container">
+    <div class="row">
+
+      <!-- Product 1 -->
+      <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
+        <div class="product d-flex flex-column">
+          <a href="#" class="img-prod">
+            <img class="img-fluid" src="{% static 'home/images/necklace1.jpg' %}" 
+                 alt="Gold Plated Necklace – Waterproof & Tarnish-Free by The Funkful Jewel" loading="lazy">
+            <div class="overlay"></div>
+          </a>
+          <div class="text py-3 pb-4 px-3 text-center">
+            <h3><a href="#">Gold Plated Necklace</a></h3>
+            <div class="pricing"><p class="price"><span>Rs. 3,200</span></p></div>
+            <p class="bottom-area d-flex justify-content-center">
+              <a href="#" class="add-to-cart text-center py-2 mr-1">
+                <span>Add to Cart <i class="ion-ios-add ml-1"></i></span>
+              </a>
             </p>
+          </div>
         </div>
-        </div>
-    </div>
-    <div class="container">
-        <div class="row">
-        <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
-            <div class="product d-flex flex-column">
-            <a href="{% url 'shop' %}"
-                ><img
-                class="img-fluid"
-                src="{% static 'home/images/product-1.png' %}"
-                alt="Colorlib Template"
-                />
-                <div class="overlay"></div>
-            </a>
-            <div class="text py-3 pb-4 px-3">
-                <div class="d-flex">
-                <div class="cat">
-                    <span>Lifestyle</span>
-                </div>
-                <div class="rating">
-                    <p class="text-right mb-0">
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    </p>
-                </div>
-                </div>
-                <h3><a href="#">Nike Free RN 2019 iD</a></h3>
-                <div class="pricing">
-                <p class="price"><span>$120.00</span></p>
-                </div>
-                <p class="bottom-area d-flex px-3">
-                <a href="#" class="add-to-cart text-center py-2 mr-1"
-                    ><span>Add to cart <i class="ion-ios-add ml-1"></i></span
-                ></a>
-                <a href="#" class="buy-now text-center py-2"
-                    >Buy now<span><i class="ion-ios-cart ml-1"></i></span
-                ></a>
-                </p>
-            </div>
-            </div>
-        </div>
-        <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
-            <div class="product d-flex flex-column">
-            <a href="#" class="img-prod"
-                ><img
-                class="img-fluid"
-                src="{% static 'home/images/product-2.png' %}"
-                alt="Colorlib Template"
-                />
-                <span class="status">50% Off</span>
-                <div class="overlay"></div>
-            </a>
-            <div class="text py-3 pb-4 px-3">
-                <div class="d-flex">
-                <div class="cat">
-                    <span>Lifestyle</span>
-                </div>
-                <div class="rating">
-                    <p class="text-right mb-0">
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    </p>
-                </div>
-                </div>
-                <h3><a href="#">Nike Free RN 2019 iD</a></h3>
-                <div class="pricing">
-                <p class="price">
-                    <span class="mr-2 price-dc">$120.00</span
-                    ><span class="price-sale">$80.00</span>
-                </p>
-                </div>
-                <p class="bottom-area d-flex px-3">
-                <a href="#" class="add-to-cart text-center py-2 mr-1"
-                    ><span>Add to cart <i class="ion-ios-add ml-1"></i></span
-                ></a>
-                <a href="#" class="buy-now text-center py-2"
-                    >Buy now<span><i class="ion-ios-cart ml-1"></i></span
-                ></a>
-                </p>
-            </div>
-            </div>
-        </div>
-        <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
-            <div class="product">
-            <a href="#" class="img-prod"
-                ><img
-                class="img-fluid"
-                src="{% static 'home/images/product-3.png' %}"
-                alt="Colorlib Template"
-                />
-                <div class="overlay"></div>
-            </a>
-            <div class="text py-3 pb-4 px-3">
-                <div class="d-flex">
-                <div class="cat">
-                    <span>Lifestyle</span>
-                </div>
-                <div class="rating">
-                    <p class="text-right mb-0">
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    </p>
-                </div>
-                </div>
-                <h3><a href="#">Nike Free RN 2019 iD</a></h3>
-                <div class="pricing">
-                <p class="price"><span>$120.00</span></p>
-                </div>
-                <p class="bottom-area d-flex px-3">
-                <a href="#" class="add-to-cart text-center py-2 mr-1"
-                    ><span>Add to cart <i class="ion-ios-add ml-1"></i></span
-                ></a>
-                <a href="#" class="buy-now text-center py-2"
-                    >Buy now<span><i class="ion-ios-cart ml-1"></i></span
-                ></a>
-                </p>
-            </div>
-            </div>
-        </div>
-        <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
-            <div class="product">
-            <a href="#" class="img-prod"
-                ><img
-                class="img-fluid"
-                src="{% static 'home/images/product-4.png' %}"
-                alt="Colorlib Template"
-                />
-                <div class="overlay"></div>
-            </a>
-            <div class="text py-3 pb-4 px-3">
-                <div class="d-flex">
-                <div class="cat">
-                    <span>Lifestyle</span>
-                </div>
-                <div class="rating">
-                    <p class="text-right mb-0">
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    </p>
-                </div>
-                </div>
-                <h3><a href="#">Nike Free RN 2019 iD</a></h3>
-                <div class="pricing">
-                <p class="price"><span>$120.00</span></p>
-                </div>
-                <p class="bottom-area d-flex px-3">
-                <a href="#" class="add-to-cart text-center py-2 mr-1"
-                    ><span>Add to cart <i class="ion-ios-add ml-1"></i></span
-                ></a>
-                <a href="#" class="buy-now text-center py-2"
-                    >Buy now<span><i class="ion-ios-cart ml-1"></i></span
-                ></a>
-                </p>
-            </div>
-            </div>
-        </div>
+      </div>
 
-        <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
-            <div class="product d-flex flex-column">
-            <a href="#" class="img-prod"
-                ><img
-                class="img-fluid"
-                src="{% static 'home/images/product-5.png' %}"
-                alt="Colorlib Template"
-                />
-                <div class="overlay"></div>
-            </a>
-            <div class="text py-3 pb-4 px-3">
-                <div class="d-flex">
-                <div class="cat">
-                    <span>Lifestyle</span>
-                </div>
-                <div class="rating">
-                    <p class="text-right mb-0">
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    </p>
-                </div>
-                </div>
-                <h3><a href="#">Nike Free RN 2019 iD</a></h3>
-                <div class="pricing">
-                <p class="price"><span>$120.00</span></p>
-                </div>
-                <p class="bottom-area d-flex px-3">
-                <a href="#" class="add-to-cart text-center py-2 mr-1"
-                    ><span>Add to cart <i class="ion-ios-add ml-1"></i></span
-                ></a>
-                <a href="#" class="buy-now text-center py-2"
-                    >Buy now<span><i class="ion-ios-cart ml-1"></i></span
-                ></a>
-                </p>
-            </div>
-            </div>
-        </div>
-        <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
-            <div class="product d-flex flex-column">
-            <a href="#" class="img-prod"
-                ><img
-                class="img-fluid"
-                src="{% static 'home/images/product-6.png' %}"
-                alt="Colorlib Template"
-                />
-                <span class="status">50% Off</span>
-                <div class="overlay"></div>
-            </a>
-            <div class="text py-3 pb-4 px-3">
-                <div class="d-flex">
-                <div class="cat">
-                    <span>Lifestyle</span>
-                </div>
-                <div class="rating">
-                    <p class="text-right mb-0">
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    </p>
-                </div>
-                </div>
-                <h3><a href="#">Nike Free RN 2019 iD</a></h3>
-                <div class="pricing">
-                <p class="price">
-                    <span class="mr-2 price-dc">$120.00</span
-                    ><span class="price-sale">$80.00</span>
-                </p>
-                </div>
-                <p class="bottom-area d-flex px-3">
-                <a href="#" class="add-to-cart text-center py-2 mr-1"
-                    ><span>Add to cart <i class="ion-ios-add ml-1"></i></span
-                ></a>
-                <a href="#" class="buy-now text-center py-2"
-                    >Buy now<span><i class="ion-ios-cart ml-1"></i></span
-                ></a>
-                </p>
-            </div>
-            </div>
-        </div>
-        <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
-            <div class="product">
-            <a href="#" class="img-prod"
-                ><img
-                class="img-fluid"
-                src="{% static 'home/images/product-7.png' %}"
-                alt="Colorlib Template"
-                />
-                <div class="overlay"></div>
-            </a>
-            <div class="text py-3 pb-4 px-3">
-                <div class="d-flex">
-                <div class="cat">
-                    <span>Lifestyle</span>
-                </div>
-                <div class="rating">
-                    <p class="text-right mb-0">
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    </p>
-                </div>
-                </div>
-                <h3><a href="#">Nike Free RN 2019 iD</a></h3>
-                <div class="pricing">
-                <p class="price"><span>$120.00</span></p>
-                </div>
-                <p class="bottom-area d-flex px-3">
-                <a href="#" class="add-to-cart text-center py-2 mr-1"
-                    ><span>Add to cart <i class="ion-ios-add ml-1"></i></span
-                ></a>
-                <a href="#" class="buy-now text-center py-2"
-                    >Buy now<span><i class="ion-ios-cart ml-1"></i></span
-                ></a>
-                </p>
-            </div>
-            </div>
-        </div>
-        <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
-            <div class="product">
-            <a href="#" class="img-prod"
-                ><img
-                class="img-fluid"
-                src="{% static 'home/images/product-8.png' %}"
-                alt="Colorlib Template"
-                />
-                <div class="overlay"></div>
-            </a>
-            <div class="text py-3 pb-4 px-3">
-                <div class="d-flex">
-                <div class="cat">
-                    <span>Lifestyle</span>
-                </div>
-                <div class="rating">
-                    <p class="text-right mb-0">
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    <a href="#"><span class="ion-ios-star-outline"></span></a>
-                    </p>
-                </div>
-                </div>
-                <h3><a href="#">Nike Free RN 2019 iD</a></h3>
-                <div class="pricing">
-                <p class="price"><span>$120.00</span></p>
-                </div>
-                <p class="bottom-area d-flex px-3">
-                <a href="#" class="add-to-cart text-center py-2 mr-1"
-                    ><span>Add to cart <i class="ion-ios-add ml-1"></i></span
-                ></a>
-                <a href="#" class="buy-now text-center py-2"
-                    >Buy now<span><i class="ion-ios-cart ml-1"></i></span
-                ></a>
-                </p>
-            </div>
-            </div>
-        </div>
-        </div>
-    </div>
-    </section>
-
-
-    <section class="ftco-section testimony-section">
-    <div class="container">
-        <div class="row">
-        <div class="col-lg-5">
-            <div class="services-flow">
-            <div class="services-2 p-4 d-flex ftco-animate">
-                <div class="icon">
-                <span class="flaticon-bag"></span>
-                </div>
-                <div class="text">
-                <h3>Free Shipping</h3>
-                <p class="mb-0">
-                    Separated they live in. A small river named Duden flows
-                </p>
-                </div>
-            </div>
-            <div class="services-2 p-4 d-flex ftco-animate">
-                <div class="icon">
-                <span class="flaticon-heart-box"></span>
-                </div>
-                <div class="text">
-                <h3>Valuable Gifts</h3>
-                <p class="mb-0">
-                    Separated they live in. A small river named Duden flows
-                </p>
-                </div>
-            </div>
-            <div class="services-2 p-4 d-flex ftco-animate">
-                <div class="icon">
-                <span class="flaticon-payment-security"></span>
-                </div>
-                <div class="text">
-                <h3>All Day Support</h3>
-                <p class="mb-0">
-                    Separated they live in. A small river named Duden flows
-                </p>
-                </div>
-            </div>
-            <div class="services-2 p-4 d-flex ftco-animate">
-                <div class="icon">
-                <span class="flaticon-customer-service"></span>
-                </div>
-                <div class="text">
-                <h3>All Day Support</h3>
-                <p class="mb-0">
-                    Separated they live in. A small river named Duden flows
-                </p>
-                </div>
-            </div>
-            </div>
-        </div>
-        <div class="col-lg-7">
-            <div class="heading-section ftco-animate mb-5">
-            <h2 class="mb-4">Our satisfied customer says</h2>
-            <p>
-                Far far away, behind the word mountains, far from the countries
-                Vokalia and Consonantia, there live the blind texts. Separated they
-                live in
+      <!-- Product 2 -->
+      <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
+        <div class="product d-flex flex-column">
+          <a href="#" class="img-prod">
+            <img class="img-fluid" src="{% static 'home/images/bracelet1.jpg' %}" 
+                 alt="Elegant Crystal Bracelet – Gold Plated Luxury Jewelry by The Funkful Jewel" loading="lazy">
+            <div class="overlay"></div>
+          </a>
+          <div class="text py-3 pb-4 px-3 text-center">
+            <h3><a href="#">Elegant Crystal Bracelet</a></h3>
+            <div class="pricing"><p class="price"><span>Rs. 2,400</span></p></div>
+            <p class="bottom-area d-flex justify-content-center">
+              <a href="#" class="add-to-cart text-center py-2 mr-1">
+                <span>Add to Cart <i class="ion-ios-add ml-1"></i></span>
+              </a>
             </p>
-            </div>
-            <div class="carousel-testimony owl-carousel">
-            <div class="item">
-                <div class="testimony-wrap">
-                <div
-                    class="user-img mb-4"
-                    style="background-image: url('{% static "home/images/person_1.jpg" %}')"
-                >
-                    <span
-                    class="quote d-flex align-items-center justify-content-center"
-                    >
-                    <i class="icon-quote-left"></i>
-                    </span>
-                </div>
-                <div class="text">
-                    <p class="mb-4 pl-4 line">
-                    Far far away, behind the word mountains, far from the
-                    countries Vokalia and Consonantia, there live the blind texts.
-                    </p>
-                    <p class="name">Garreth Smith</p>
-                    <span class="position">Marketing Manager</span>
-                </div>
-                </div>
-            </div>
-            <div class="item">
-                <div class="testimony-wrap">
-                <div
-                    class="user-img mb-4"
-                    style="background-image: url('{% static "home/images/person_2.jpg" %}')"
-                >
-                    <span
-                    class="quote d-flex align-items-center justify-content-center"
-                    >
-                    <i class="icon-quote-left"></i>
-                    </span>
-                </div>
-                <div class="text">
-                    <p class="mb-4 pl-4 line">
-                    Far far away, behind the word mountains, far from the
-                    countries Vokalia and Consonantia, there live the blind texts.
-                    </p>
-                    <p class="name">Garreth Smith</p>
-                    <span class="position">Interface Designer</span>
-                </div>
-                </div>
-            </div>
-            <div class="item">
-                <div class="testimony-wrap">
-                <div
-                    class="user-img mb-4"
-                    style="background-image: url('{% static "home/images/person_3.jpg" %}')"
-                >
-                    <span
-                    class="quote d-flex align-items-center justify-content-center"
-                    >
-                    <i class="icon-quote-left"></i>
-                    </span>
-                </div>
-                <div class="text">
-                    <p class="mb-4 pl-4 line">
-                    Far far away, behind the word mountains, far from the
-                    countries Vokalia and Consonantia, there live the blind texts.
-                    </p>
-                    <p class="name">Garreth Smith</p>
-                    <span class="position">UI Designer</span>
-                </div>
-                </div>
-            </div>
-            <div class="item">
-                <div class="testimony-wrap">
-                <div
-                    class="user-img mb-4"
-                    style="background-image: url('{% static "home/images/person_1.jpg" %}')"
-                >
-                    <span
-                    class="quote d-flex align-items-center justify-content-center"
-                    >
-                    <i class="icon-quote-left"></i>
-                    </span>
-                </div>
-                <div class="text">
-                    <p class="mb-4 pl-4 line">
-                    Far far away, behind the word mountains, far from the
-                    countries Vokalia and Consonantia, there live the blind texts.
-                    </p>
-                    <p class="name">Garreth Smith</p>
-                    <span class="position">Web Developer</span>
-                </div>
-                </div>
-            </div>
-            <div class="item">
-                <div class="testimony-wrap">
-                <div
-                    class="user-img mb-4"
-                    style="background-image: url('{% static "home/images/person_1.jpg" %}')"
-                >
-                    <span
-                    class="quote d-flex align-items-center justify-content-center"
-                    >
-                    <i class="icon-quote-left"></i>
-                    </span>
-                </div>
-                <div class="text">
-                    <p class="mb-4 pl-4 line">
-                    Far far away, behind the word mountains, far from the
-                    countries Vokalia and Consonantia, there live the blind texts.
-                    </p>
-                    <p class="name">Garreth Smith</p>
-                    <span class="position">System Analyst</span>
-                </div>
-                </div>
-            </div>
-            </div>
+          </div>
         </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
+        <div class="product d-flex flex-column">
+          <a href="#" class="img-prod">
+            <img class="img-fluid" src="{% static 'home/images/ring1.jpg' %}" 
+                 alt="Adjustable Gold Ring – Waterproof Hypoallergenic Jewelry by The Funkful Jewel" loading="lazy">
+            <div class="overlay"></div>
+          </a>
+          <div class="text py-3 pb-4 px-3 text-center">
+            <h3><a href="#">Adjustable Gold Ring</a></h3>
+            <div class="pricing"><p class="price"><span>Rs. 1,800</span></p></div>
+            <p class="bottom-area d-flex justify-content-center">
+              <a href="#" class="add-to-cart text-center py-2 mr-1">
+                <span>Add to Cart <i class="ion-ios-add ml-1"></i></span>
+              </a>
+            </p>
+          </div>
         </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
+        <div class="product d-flex flex-column">
+          <a href="#" class="img-prod">
+            <img class="img-fluid" src="{% static 'home/images/earrings1.jpg' %}" 
+                 alt="Pearl Drop Earrings – Elegant Waterproof Jewelry by The Funkful Jewel" loading="lazy">
+            <div class="overlay"></div>
+          </a>
+          <div class="text py-3 pb-4 px-3 text-center">
+            <h3><a href="#">Pearl Drop Earrings</a></h3>
+            <div class="pricing"><p class="price"><span>Rs. 2,000</span></p></div>
+            <p class="bottom-area d-flex justify-content-center">
+              <a href="#" class="add-to-cart text-center py-2 mr-1">
+                <span>Add to Cart <i class="ion-ios-add ml-1"></i></span>
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
-    </section>
+  </div>
+</section>
+
+<!-- ===========================
+     2) ADD TO YOUR JEWELLERY WARDROBE
+     =========================== -->
+<section class="ftco-section py-5">
+  <div class="container">
+    <div class="row justify-content-center mb-4">
+      <div class="col-md-8 text-center">
+        <h2 class="mb-4">Add To Your Jewellery Wardrobe</h2>
+        <p class="text-muted">Handpicked categories to build your everyday collection — timeless pieces that mix and match beautifully.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Earrings -->
+      <div class="col-md-3 text-center">
+        <a href="{% url 'category_products' 'earrings' %}">
+          <img src="{% static 'home/images/wardrobe_earrings.jpg' %}" alt="Earrings Collection – The Funkful Jewel" class="img-fluid mb-3" loading="lazy" style="max-height:260px; object-fit:cover;">
+          <h4 class="mt-2">EARRINGS</h4>
+        </a>
+      </div>
+
+      <!-- Necklaces -->
+      <div class="col-md-3 text-center">
+        <a href="{% url 'category_products' 'necklaces' %}">
+          <img src="{% static 'home/images/wardrobe_necklaces.jpg' %}" alt="Necklaces Collection – Elegant Gold Jewelry" class="img-fluid mb-3" loading="lazy" style="max-height:260px; object-fit:cover;">
+          <h4 class="mt-2">NECKLACES</h4>
+        </a>
+      </div>
+
+      <!-- Rings -->
+      <div class="col-md-3 text-center">
+        <a href="{% url 'category_products' 'rings' %}">
+          <img src="{% static 'home/images/wardrobe_rings.jpg' %}" alt="Rings Collection – Adjustable Waterproof Rings" class="img-fluid mb-3" loading="lazy" style="max-height:260px; object-fit:cover;">
+          <h4 class="mt-2">RINGS</h4>
+        </a>
+      </div>
+
+      <!-- Bracelets -->
+      <div class="col-md-3 text-center">
+        <a href="{% url 'category_products' 'bracelets' %}">
+          <img src="{% static 'home/images/wardrobe_bracelets.jpg' %}" alt="Bracelets Collection – Gold Plated Jewelry" class="img-fluid mb-3" loading="lazy" style="max-height:260px; object-fit:cover;">
+          <h4 class="mt-2">BRACELETS</h4>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     3) BEST SELLING ITEMS
+     =========================== -->
+<section class="ftco-section bg-light py-5">
+  <div class="container">
+    <div class="row justify-content-center mb-3">
+      <div class="col-md-12 text-center">
+        <h2 class="mb-4">Best Selling Items</h2>
+        <p class="text-muted">Customer favorites — our most-loved and top-rated pieces.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Product 1 -->
+      <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
+        <div class="product d-flex flex-column">
+          <a href="#" class="img-prod">
+            <img class="img-fluid" src="{% static 'home/images/box1.jpg' %}" alt="Best Seller – Gold Necklace by The Funkful Jewel" loading="lazy">
+            <div class="overlay"></div>
+          </a>
+          <div class="text py-3 pb-4 px-3 text-center">
+            <h3><a href="#">Gold Plated Necklace</a></h3>
+            <div class="pricing"><p class="price"><span>Rs. 3,200</span></p></div>
+            <p class="bottom-area d-flex justify-content-center">
+              <a href="#" class="add-to-cart text-center py-2 mr-1">
+                <span>Add to Cart <i class="ion-ios-add ml-1"></i></span>
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
+        <div class="product d-flex flex-column">
+          <a href="#" class="img-prod">
+            <img class="img-fluid" src="{% static 'home/images/huggie1.jpg' %}" alt="Huggie Earrings – Customer Favorite" loading="lazy">
+            <div class="overlay"></div>
+          </a>
+          <div class="text py-3 pb-4 px-3 text-center">
+            <h3><a href="#">Elegant Crystal Bracelet</a></h3>
+            <div class="pricing"><p class="price"><span>Rs. 2,400</span></p></div>
+            <p class="bottom-area d-flex justify-content-center">
+              <a href="#" class="add-to-cart text-center py-2 mr-1">
+                <span>Add to Cart <i class="ion-ios-add ml-1"></i></span>
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
+        <div class="product d-flex flex-column">
+          <a href="#" class="img-prod">
+            <img class="img-fluid" src="{% static 'home/images/necklace2.jpg' %}" alt="Gold Necklace – Elegant Bestseller" loading="lazy">
+            <div class="overlay"></div>
+          </a>
+          <div class="text py-3 pb-4 px-3 text-center">
+            <h3><a href="#">Adjustable Gold Ring</a></h3>
+            <div class="pricing"><p class="price"><span>Rs. 1,800</span></p></div>
+            <p class="bottom-area d-flex justify-content-center">
+              <a href="#" class="add-to-cart text-center py-2 mr-1">
+                <span>Add to Cart <i class="ion-ios-add ml-1"></i></span>
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
+        <div class="product d-flex flex-column">
+          <a href="#" class="img-prod">
+            <img class="img-fluid" src="{% static 'home/images/anklet2.jpg' %}" alt="Anklet – Best Selling Jewelry by The Funkful Jewel" loading="lazy">
+            <div class="overlay"></div>
+          </a>
+          <div class="text py-3 pb-4 px-3 text-center">
+            <h3><a href="#">Pearl Drop Earrings</a></h3>
+            <div class="pricing"><p class="price"><span>Rs. 2,000</span></p></div>
+            <p class="bottom-area d-flex justify-content-center">
+              <a href="#" class="add-to-cart text-center py-2 mr-1">
+                <span>Add to Cart <i class="ion-ios-add ml-1"></i></span>
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     4) STORE TEXT / SEO PARAGRAPH
+     =========================== -->
+<section class="ftco-section py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10 text-center">
+        <h3>Why The Funkful Jewel?</h3>
+        <p class="lead text-muted">
+          The Funkful Jewel crafts waterproof, tarnish-free jewelry made for everyday elegance.
+          Each piece is thoughtfully designed, gold-plated for durability, and inspected for premium finish.
+          Shop with confidence — we offer secure payments and nationwide delivery with cash on delivery available.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 💬 TESTIMONIALS -->
+<section class="ftco-section testimony-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5">
+        <div class="services-flow">
+          <div class="services-2 p-4 d-flex ftco-animate">
+            <div class="icon"><span class="flaticon-bag"></span></div>
+            <div class="text">
+              <h3>Free Shipping</h3>
+              <p class="mb-0">Luxury delivered directly to your home with free nationwide delivery.</p>
+            </div>
+          </div>
+          <div class="services-2 p-4 d-flex ftco-animate">
+            <div class="icon"><span class="flaticon-heart-box"></span></div>
+            <div class="text">
+              <h3>Gift Packaging</h3>
+              <p class="mb-0">Every piece arrives in premium packaging — perfect for gifting.</p>
+            </div>
+          </div>
+          <div class="services-2 p-4 d-flex ftco-animate">
+            <div class="icon"><span class="flaticon-payment-security"></span></div>
+            <div class="text">
+              <h3>Secure Payments</h3>
+              <p class="mb-0">Encrypted and verified transactions for peace of mind.</p>
+            </div>
+          </div>
+          <div class="services-2 p-4 d-flex ftco-animate">
+            <div class="icon"><span class="flaticon-customer-service"></span></div>
+            <div class="text">
+              <h3>All Day Support</h3>
+              <p class="mb-0">Reach us anytime through WhatsApp or email — we’re always here to help.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="heading-section ftco-animate mb-5">
+          <h2 class="mb-4">Our Satisfied Customers</h2>
+          <p>See what our happy clients say about their favorite pieces — timeless, elegant, and loved.</p>
+        </div>
+        <div class="carousel-testimony owl-carousel">
+          <div class="item">
+            <div class="testimony-wrap">
+              <div class="user-img mb-4" style="background-image: url('{% static "home/images/person_1.jpg" %}')">
+                <span class="quote d-flex align-items-center justify-content-center"><i class="icon-quote-left"></i></span>
+              </div>
+              <div class="text">
+                <p class="mb-4 pl-4 line">Absolutely loved my necklace! It’s waterproof and perfect for daily wear.</p>
+                <p class="name">Sara Khan</p>
+                <span class="position">Customer</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="testimony-wrap">
+              <div class="user-img mb-4" style="background-image: url('{% static "home/images/person_1.jpg" %}')">
+                <span class="quote d-flex align-items-center justify-content-center"><i class="icon-quote-left"></i></span>
+              </div>
+              <div class="text">
+                <p class="mb-4 pl-4 line">The quality is amazing and doesn’t tarnish at all. Totally worth it!</p>
+                <p class="name">Ayesha Malik</p>
+                <span class="position">Customer</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 {% endblock %}

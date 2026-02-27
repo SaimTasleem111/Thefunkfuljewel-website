@@ -1,0 +1,75 @@
+{% extends "home/base.html" %}
+{% load static %}
+{% block title %}Terms & Conditions - The Funkful Jewel | Luxury Waterproof Jewelry Pakistan{% endblock %}
+{% block content %}
+
+<!-- ⚜️ HERO SECTION -->
+<section class="hero-wrap hero-bread" style="background-image: url('{% static "home/images/banner_main.jpg" %}'); background-size: cover; background-position: center;">
+  <div class="container text-center py-5">
+    <h1 class="mb-3" style="color: white; font-weight: 700;">Terms & Conditions</h1>
+    <p style="color: #f5f5f5; max-width: 700px; margin: 0 auto;">
+      Please read our terms carefully to ensure a smooth and transparent shopping experience.
+    </p>
+  </div>
+</section>
+
+<!-- ✨ TERMS CONTENT -->
+<section class="ftco-section bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-10">
+        <h2 class="mb-4" style="color:#b48a2c;">Welcome to The Funkful Jewel</h2>
+        <p style="font-size:1.1rem; color:#555; line-height:1.8;">
+          These Terms & Conditions outline the rules and regulations for using <strong>The Funkful Jewel’s</strong> website and purchasing our luxury jewelry.
+          By accessing this website, you agree to comply with these terms.
+        </p>
+
+        <h3 class="mt-5" style="color:#b48a2c;">🛍️ Orders & Payments</h3>
+        <ul style="font-size:1rem; color:#555; line-height:1.8;">
+          <li>All orders are confirmed once payment is processed or Cash on Delivery is selected.</li>
+          <li>Prices listed on our website are final and include applicable taxes.</li>
+          <li>We reserve the right to cancel any order in case of stock unavailability or incorrect pricing.</li>
+        </ul>
+
+        <h3 class="mt-5" style="color:#b48a2c;">💎 Product Quality</h3>
+        <p style="font-size:1rem; color:#555; line-height:1.8;">
+          Each <strong>Funkful Jewel</strong> piece is crafted with precision using high-quality, waterproof, and tarnish-free materials.
+          Slight variations in color or texture may occur due to lighting or natural elements.
+        </p>
+
+        <h3 class="mt-5" style="color:#b48a2c;">🚚 Shipping & Delivery</h3>
+        <p style="font-size:1rem; color:#555; line-height:1.8;">
+          We deliver across Pakistan via trusted courier services.
+          Detailed timelines and costs are available in our <a href="{% url 'shipping_policy' %}" style="color:#b48a2c;">Shipping Policy</a>.
+        </p>
+
+        <h3 class="mt-5" style="color:#b48a2c;">🔁 Returns & Exchanges</h3>
+        <p style="font-size:1rem; color:#555; line-height:1.8;">
+          Returns or exchanges are accepted under certain conditions. Please refer to our 
+          <a href="{% url 'return_policy' %}" style="color:#b48a2c;">Return & Exchange Policy</a> for full details.
+        </p>
+
+        <h3 class="mt-5" style="color:#b48a2c;">🔒 Privacy & Data Protection</h3>
+        <p style="font-size:1rem; color:#555; line-height:1.8;">
+          Your personal data is protected and handled in accordance with our 
+          <a href="{% url 'privacy_policy' %}" style="color:#b48a2c;">Privacy Policy</a>.
+        </p>
+
+        <h3 class="mt-5" style="color:#b48a2c;">📞 Contact Information</h3>
+        <p style="font-size:1rem; color:#555; line-height:1.8;">
+          For any concerns or clarifications regarding these terms, please contact us at  
+          <a href="mailto:thefunkfuljewel@gmail.com" style="color:#b48a2c;">thefunkfuljewel@gmail.com</a>  
+          or WhatsApp us at  
+          <a href="https://wa.me/923147558770" target="_blank" style="color:#b48a2c;">+92 314 7558770</a>.
+        </p>
+
+        <p class="mt-5" style="font-size:0.95rem; color:#777;">
+          Last Updated: <strong>October 2025</strong>  
+          © The Funkful Jewel. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

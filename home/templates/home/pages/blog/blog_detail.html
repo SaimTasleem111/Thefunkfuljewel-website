@@ -1,0 +1,27 @@
+{% extends "home/base.html" %}
+{% load static %}
+{% block title %}{{ post.title }} - The Funkful Jewel Blog{% endblock %}
+{% block content %}
+
+<section class="hero-wrap hero-bread" style="background-image: url('{% static "home/images/banner_main.jpg" %}'); background-size: cover; background-position: center;">
+  <div class="container text-center py-5">
+    <h1 class="mb-3" style="color: white; font-weight: 700;">{{ post.title }}</h1>
+  </div>
+</section>
+
+<section class="ftco-section bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-10">
+        {% if post.image %}
+          <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-fluid mb-4" style="border-radius: 10px;">
+        {% endif %}
+        <p style="color: #555; font-size: 1.1rem; line-height: 1.8;">{{ post.content|safe }}</p>
+        <hr>
+        <p style="color: #999; font-size: 0.9rem;">Published on {{ post.created_at|date:"F j, Y" }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

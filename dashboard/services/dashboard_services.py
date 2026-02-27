@@ -126,9 +126,9 @@ class DashboardServices:
 
     def _get_recent_orders(self):
         """
-        Get recent 5 orders 
+        Get recent 5 orders with related user and address information
         """
-        orders = Order.objects.order_by('-id')[:5]
+        orders = Order.objects.select_related('user', 'address').order_by('-created_at')[:5]
         return orders
     
     def _get_low_stock_products(self):

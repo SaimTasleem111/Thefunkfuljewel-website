@@ -1,294 +1,67 @@
-{% extends "home/base.html" %} 
-{% load static %} 
-{% block title %}About{% endblock %} 
+{% extends "home/base.html" %}
+{% load static %}
+{% block title %}About Us - The Funkful Jewel | Luxury Jewelry in Pakistan{% endblock %}
 {% block content %}
 
-<div
-  class="hero-wrap hero-bread"
-  style="background-image: url('{% static "home/images/bg_6.jpg" %}')"
->
+<!-- 🖤 ABOUT HERO -->
+<section class="hero-wrap hero-bread" style="background-image: url('{% static "home/images/banner_main.jpg" %}'); background-size: cover; background-position: center;">
+  <div class="container text-center py-5">
+    <h1 class="mb-3" style="color: white; font-weight: 700;">About The Funkful Jewel</h1>
+    <p style="color: #f5f5f5; max-width: 700px; margin: 0 auto;">
+      Redefining luxury jewelry for the modern woman — elegant, waterproof, and made to shine every day.
+    </p>
+  </div>
+</section>
+
+<!-- ✨ ABOUT CONTENT -->
+<section class="ftco-section bg-light">
   <div class="container">
-    <div
-      class="row no-gutters slider-text align-items-center justify-content-center"
-    >
-      <div class="col-md-9 ftco-animate text-center">
-        <p class="breadcrumbs">
-          <span class="mr-2"><a href="{% url 'home' %}">Home</a></span>
-          <span>About</span>
+    <div class="row justify-content-center mb-5">
+      <div class="col-md-10 text-center">
+        <h2 class="mb-4" style="color: #b48a2c;">Our Story</h2>
+        <p style="font-size: 1.1rem; line-height: 1.8; color: #555;">
+          Founded with a passion for timeless elegance, <strong>The Funkful Jewel</strong> was created to bring luxury jewelry within reach of every woman in Pakistan.
+          We believe jewelry should not only look beautiful but also last — that’s why every piece is <strong>tarnish-free, waterproof, and crafted to perfection.</strong>
         </p>
-        <h1 class="mb-0 bread">About Us</h1>
+        <p style="font-size: 1.1rem; line-height: 1.8; color: #555;">
+          From everyday essentials to statement pieces, our collections are designed to elevate your confidence and complete your look — whether it’s a casual brunch or a formal night out.
+          With a focus on <strong>quality, sustainability, and craftsmanship</strong>, we source only premium materials that ensure lasting brilliance.
+        </p>
       </div>
     </div>
-  </div>
-</div>
 
-<section class="ftco-section ftco-no-pt ftco-no-pb">
-  <div class="container">
-    <div class="row no-gutters ftco-services">
-      <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
-        <div class="media block-6 services p-4 py-md-5">
-          <div
-            class="icon d-flex justify-content-center align-items-center mb-4"
-          >
-            <span class="flaticon-bag"></span>
-          </div>
-          <div class="media-body">
-            <h3 class="heading">Free Shipping</h3>
-            <p>
-              Far far away, behind the word mountains, far from the countries
-              Vokalia and Consonantia, there live the blind texts.
-            </p>
-          </div>
+    <div class="row text-center">
+      <div class="col-md-4 mb-4">
+        <div style="background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); padding: 30px;">
+          <h4 style="color: #b48a2c;">💎 Our Promise</h4>
+          <p>Luxury, durability, and shine — jewelry that stays as stunning as the day you bought it.</p>
         </div>
       </div>
-      <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
-        <div class="media block-6 services p-4 py-md-5">
-          <div
-            class="icon d-flex justify-content-center align-items-center mb-4"
-          >
-            <span class="flaticon-customer-service"></span>
-          </div>
-          <div class="media-body">
-            <h3 class="heading">Support Customer</h3>
-            <p>
-              Far far away, behind the word mountains, far from the countries
-              Vokalia and Consonantia, there live the blind texts.
-            </p>
-          </div>
+      <div class="col-md-4 mb-4">
+        <div style="background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); padding: 30px;">
+          <h4 style="color: #b48a2c;">🌿 Our Materials</h4>
+          <p>Hypoallergenic, waterproof, and nickel-free — crafted for sensitive skin and daily wear.</p>
         </div>
       </div>
-      <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
-        <div class="media block-6 services p-4 py-md-5">
-          <div
-            class="icon d-flex justify-content-center align-items-center mb-4"
-          >
-            <span class="flaticon-payment-security"></span>
-          </div>
-          <div class="media-body">
-            <h3 class="heading">Secure Payments</h3>
-            <p>
-              Far far away, behind the word mountains, far from the countries
-              Vokalia and Consonantia, there live the blind texts.
-            </p>
-          </div>
+      <div class="col-md-4 mb-4">
+        <div style="background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); padding: 30px;">
+          <h4 style="color: #b48a2c;">🚚 Our Service</h4>
+          <p>Nationwide cash-on-delivery, fast dispatch, and dedicated customer support 7 days a week.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="ftco-section ftco-no-pb ftco-no-pt bg-light">
-  <div class="container">
-    <div class="row">
-      <div
-        class="col-md-5 p-md-5 img img-2 d-flex justify-content-center align-items-center"
-        style="background-image: url('{% static "images/about.jpg" %}')"
-      >
-        <a
-          href="https://vimeo.com/45830194"
-          class="icon popup-vimeo d-flex justify-content-center align-items-center"
-        >
-          <span class="icon-play"></span>
-        </a>
-      </div>
-      <div class="col-md-7 py-md-5 wrap-about pb-md-5 ftco-animate">
-        <div class="heading-section-bold mb-4 mt-md-5">
-          <div class="ml-md-0">
-            <h2 class="mb-4">Stablished Sinced 1975</h2>
-          </div>
-        </div>
-        <div class="pb-md-5 pb-4">
-          <p>
-            But nothing the copy said could convince her and so it didn’t take
-            long until a few insidious Copy Writers ambushed her, made her drunk
-            with Longe and Parole and dragged her into their agency, where they
-            abused her for their.
-          </p>
-          <p>
-            But nothing the copy said could convince her and so it didn’t take
-            long until a few insidious Copy Writers ambushed her.
-          </p>
-          <p><a href="#" class="btn btn-primary">Shop now</a></p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="ftco-section testimony-section">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-5">
-        <div class="services-flow">
-          <div class="services-2 p-4 d-flex ftco-animate">
-            <div class="icon">
-              <span class="flaticon-bag"></span>
-            </div>
-            <div class="text">
-              <h3>Free Shipping</h3>
-              <p class="mb-0">
-                Separated they live in. A small river named Duden flows
-              </p>
-            </div>
-          </div>
-          <div class="services-2 p-4 d-flex ftco-animate">
-            <div class="icon">
-              <span class="flaticon-heart-box"></span>
-            </div>
-            <div class="text">
-              <h3>Valuable Gifts</h3>
-              <p class="mb-0">
-                Separated they live in. A small river named Duden flows
-              </p>
-            </div>
-          </div>
-          <div class="services-2 p-4 d-flex ftco-animate">
-            <div class="icon">
-              <span class="flaticon-payment-security"></span>
-            </div>
-            <div class="text">
-              <h3>All Day Support</h3>
-              <p class="mb-0">
-                Separated they live in. A small river named Duden flows
-              </p>
-            </div>
-          </div>
-          <div class="services-2 p-4 d-flex ftco-animate">
-            <div class="icon">
-              <span class="flaticon-customer-service"></span>
-            </div>
-            <div class="text">
-              <h3>All Day Support</h3>
-              <p class="mb-0">
-                Separated they live in. A small river named Duden flows
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-7">
-        <div class="heading-section ftco-animate mb-5">
-          <h2 class="mb-4">Our satisfied customer says</h2>
-          <p>
-            Far far away, behind the word mountains, far from the countries
-            Vokalia and Consonantia, there live the blind texts. Separated they
-            live in
-          </p>
-        </div>
-        <div class="carousel-testimony owl-carousel ftco-animate">
-          <div class="item">
-            <div class="testimony-wrap">
-              <div
-                class="user-img mb-4"
-                style="background-image: url('{% static "home/images/person_1.jpg" %}')"
-              >
-                <span
-                  class="quote d-flex align-items-center justify-content-center"
-                >
-                  <i class="icon-quote-left"></i>
-                </span>
-              </div>
-              <div class="text">
-                <p class="mb-4 pl-4 line">
-                  Far far away, behind the word mountains, far from the
-                  countries Vokalia and Consonantia, there live the blind texts.
-                </p>
-                <p class="name">Garreth Smith</p>
-                <span class="position">Marketing Manager</span>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="testimony-wrap">
-              <div
-                class="user-img mb-4"
-                style="background-image: url('{% static "home/images/person_2.jpg" %}')"
-              >
-                <span
-                  class="quote d-flex align-items-center justify-content-center"
-                >
-                  <i class="icon-quote-left"></i>
-                </span>
-              </div>
-              <div class="text">
-                <p class="mb-4 pl-4 line">
-                  Far far away, behind the word mountains, far from the
-                  countries Vokalia and Consonantia, there live the blind texts.
-                </p>
-                <p class="name">Garreth Smith</p>
-                <span class="position">Interface Designer</span>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="testimony-wrap">
-              <div
-                class="user-img mb-4"
-                style="background-image: url('{% static "home/images/person_3.jpg" %}')"
-              >
-                <span
-                  class="quote d-flex align-items-center justify-content-center"
-                >
-                  <i class="icon-quote-left"></i>
-                </span>
-              </div>
-              <div class="text">
-                <p class="mb-4 pl-4 line">
-                  Far far away, behind the word mountains, far from the
-                  countries Vokalia and Consonantia, there live the blind texts.
-                </p>
-                <p class="name">Garreth Smith</p>
-                <span class="position">UI Designer</span>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="testimony-wrap">
-              <div
-                class="user-img mb-4"
-                style="background-image: url('{% static "home/images/person_1.jpg" %}')"
-              >
-                <span
-                  class="quote d-flex align-items-center justify-content-center"
-                >
-                  <i class="icon-quote-left"></i>
-                </span>
-              </div>
-              <div class="text">
-                <p class="mb-4 pl-4 line">
-                  Far far away, behind the word mountains, far from the
-                  countries Vokalia and Consonantia, there live the blind texts.
-                </p>
-                <p class="name">Garreth Smith</p>
-                <span class="position">Web Developer</span>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="testimony-wrap">
-              <div
-                class="user-img mb-4"
-                style="background-image: url('{% static "home/images/person_1.jpg" %}')"
-              >
-                <span
-                  class="quote d-flex align-items-center justify-content-center"
-                >
-                  <i class="icon-quote-left"></i>
-                </span>
-              </div>
-              <div class="text">
-                <p class="mb-4 pl-4 line">
-                  Far far away, behind the word mountains, far from the
-                  countries Vokalia and Consonantia, there live the blind texts.
-                </p>
-                <p class="name">Garreth Smith</p>
-                <span class="position">System Analyst</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+<!-- 🖤 SEO TEXT BLOCK -->
+<section class="ftco-section py-5" style="background-color: #fff;">
+  <div class="container text-center">
+    <h2 style="color: #b48a2c;">The Funkful Jewel – Pakistan’s Trusted Online Jewelry Brand</h2>
+    <p style="max-width: 800px; margin: 0 auto; font-size: 1rem; color: #555;">
+      Whether you’re looking for gold-plated chains, minimal hoops, or waterproof bracelets, The Funkful Jewel brings 
+      <strong>premium jewelry for women in Pakistan</strong> that’s affordable, trendy, and designed for confidence. 
+      Every piece embodies effortless sophistication — made to sparkle every day.
+    </p>
   </div>
 </section>
 

@@ -45,7 +45,7 @@ class CheckoutServices:
                 ## Match payment method
                 match payment_method:
                     case 'COD':
-                        return False, 'Cash on Delivery not implemented yet'
+                        return self._cod(request, address_id, account)
                     case 'STRIPE':
                         return self._stripe(request, address_id,account)
                     case 'PAYPAL':
@@ -144,6 +144,90 @@ class CheckoutServices:
                 
             else:
                 return False, 'Invalid Secret Key'
+        except Exception as e:
+            print(f"An error occurred: {str(e)}")
+            return False, f"An error occurred: {str(e)}"
+    
+    def _cod(self, request, address_id, account):
+        """
+        Cash on Delivery payment handling
+        Creates order without payment processing
+        Returns: bool, str
+        """
+        try:
+            with transaction.atomic():
+                # Get address
+                address = Address.objects.get(id=address_id)
+                
+                # Get or create user
+                user = None
+                if request.user.is_authenticated:
+                    user = request.user
+                elif account:
+                    # Create user account if requested
+                    email = address.email
+                    username = email.split('@')[0] if '@' in email else f"user_{address_id}"
+                    # Generate a random password
+                    password = get_random_string(12)
+                    user = User.objects.create_user(
+                        username=username,
+                        email=email,
+                        password=password,
+                        first_name=address.first_name,
+                        last_name=address.last_name
+                    )
+                    # Auto-login the new user
+                    login(request, user)
+                
+                # Link address to user
+                address.user = user
+                address.payment_draft = 'APPROVED'
+                address.save()
+                
+                # Get cart items and calculate total
+                cart = request.session.get('cart', {})
+                if not cart:
+                    return False, 'Cart is empty'
+                
+                # Calculate total
+                total_amount = sum(float(item['total']) for item in cart.values())
+                
+                # Create payment record for COD
+                payment = Payment.objects.create(
+                    transaction_id=f"COD-{uuid.uuid4().hex[:12].upper()}",
+                    amount=total_amount,
+                    paid_at=None,  # COD is not paid yet
+                    is_paid=False  # COD is not paid until delivery
+                )
+                
+                # Create order
+                order = Order.objects.create(
+                    user=user,
+                    payment=payment,
+                    address=address,
+                    total_price=total_amount,
+                    status='PENDING',  # COD orders start as PENDING
+                )
+                
+                # Create order items
+                for item_key, item_data in cart.items():
+                    try:
+                        product = Product.objects.get(id=item_data['id'])
+                        OrderItem.objects.create(
+                            order=order,
+                            product=product,
+                            quantity=item_data['quantity'],
+                            price=product.price,
+                        )
+                    except Product.DoesNotExist:
+                        return False, f"Product Does Not Exist. Product ID: {item_data['id']}"
+                
+                # Clear cart from session
+                request.session.pop('cart', None)
+                request.session.modified = True
+                
+                return True, f"Order placed successfully! Order Number: {order.order_number}"
+                
         except Exception as e:
             print(f"An error occurred: {str(e)}")
             return False, f"An error occurred: {str(e)}"

@@ -1,0 +1,202 @@
+{% extends "admin/change_list.html" %}
+{% load static %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <style>
+        /* Hide the save button that appears with list_editable */
+        .submit-row,
+        input[type="submit"][name="_save"],
+        button[type="submit"][name="_save"],
+        .submit-row input[type="submit"],
+        .submit-row button,
+        form[method="post"] input[type="submit"][value*="Save"],
+        form[method="post"] button[type="submit"]:contains("Save"),
+        input[type="submit"][value="Save"],
+        button:contains("Save"),
+        .row:has(input[type="submit"][value*="Save"]),
+        div:has(input[type="submit"][value*="Save"]) {
+            display: none !important;
+            visibility: hidden !important;
+        }
+        
+        /* Hide the entire submit row container */
+        .submit-row {
+            display: none !important;
+            height: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            overflow: hidden !important;
+        }
+        
+        /* Hide save button in pagination area - ALL POSSIBLE SELECTORS */
+        .paginator + div input[type="submit"],
+        .paginator ~ div input[type="submit"],
+        form#changelist-form input[type="submit"][value*="Save"],
+        form#changelist-form input[type="submit"][name="_save"],
+        form#changelist-form button[type="submit"][name="_save"],
+        /* Hide save button that appears after pagination */
+        .row:has(input[name="_save"]),
+        div:has(input[name="_save"]),
+        /* Hide any button/input with Save text */
+        input[type="submit"][value*="Save" i],
+        button[type="submit"]:contains("Save"),
+        /* Hide save button container */
+        .row input[name="_save"],
+        .col-12 input[name="_save"],
+        div input[name="_save"],
+        /* More aggressive selectors */
+        input[name="_save"],
+        button[name="_save"],
+        input[value="Save"],
+        input[value*="Save"],
+        /* Hide parent containers */
+        div:has(> input[name="_save"]),
+        div:has(> button[name="_save"]),
+        .row:has(> input[name="_save"]),
+        .col-12:has(> input[name="_save"]) {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            height: 0 !important;
+            width: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            position: absolute !important;
+            left: -9999px !important;
+        }
+        
+        /* Improve button hover effects */
+        .button[href*="/delete/"]:hover {
+            background-color: #c82333 !important;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+        }
+        
+        .button[href*="/change/"]:hover {
+            background-color: #0056b3 !important;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+        }
+    </style>
+{% endblock %}
+
+{% block result_list %}
+    {{ block.super }}
+{% endblock %}
+
+{% block pagination %}
+    {{ block.super }}
+    <script>
+        (function($) {
+            // Remove save button immediately after pagination
+            $('input[name="_save"]').remove();
+            $('button[name="_save"]').remove();
+            $('input[type="submit"][value*="Save"]').remove();
+            $('input[type="submit"][value="Save"]').remove();
+        })(django.jQuery);
+    </script>
+{% endblock %}
+
+
+
+{% block extrajs %}
+    {{ block.super }}
+    <script>
+        (function($) {
+            // Function to remove save button - runs after all scripts
+            function removeSaveButton() {
+                // Target the changelist form specifically
+                var $form = $('#changelist-form');
+                
+                // Remove by name attribute (most reliable)
+                $form.find('input[name="_save"]').remove();
+                $form.find('button[name="_save"]').remove();
+                $('input[name="_save"]').remove();
+                $('button[name="_save"]').remove();
+                
+                // Remove by value containing "Save"
+                $form.find('input[type="submit"]').each(function() {
+                    var val = String($(this).val() || '').toLowerCase();
+                    if (val.includes('save')) {
+                        $(this).remove();
+                    }
+                });
+                
+                // Remove buttons with Save text
+                $form.find('button').each(function() {
+                    var text = String($(this).text() || '').toLowerCase().trim();
+                    if (text.includes('save')) {
+                        $(this).remove();
+                    }
+                });
+                
+                // Remove submit-row containers
+                $form.find('.submit-row').remove();
+                $('.submit-row').remove();
+                
+                // Remove any parent divs that only contain save buttons
+                $form.find('div').each(function() {
+                    var $div = $(this);
+                    var hasSave = $div.find('input[name="_save"], button[name="_save"], input[value*="Save"]').length > 0;
+                    var onlySave = $div.find('input, button').length === $div.find('input[name="_save"], button[name="_save"], input[value*="Save"]').length;
+                    if (hasSave && onlySave) {
+                        $div.remove();
+                    }
+                });
+            }
+            
+            // Run after DOM is ready
+            $(document).ready(function() {
+                // Run immediately
+                removeSaveButton();
+                
+                // Run after admin scripts load (Django admin adds button via JS)
+                setTimeout(removeSaveButton, 0);
+                setTimeout(removeSaveButton, 100);
+                setTimeout(removeSaveButton, 300);
+                setTimeout(removeSaveButton, 500);
+                setTimeout(removeSaveButton, 1000);
+                setTimeout(removeSaveButton, 2000);
+            });
+            
+            // Run after window fully loads
+            $(window).on('load', function() {
+                removeSaveButton();
+                setTimeout(removeSaveButton, 100);
+                setTimeout(removeSaveButton, 500);
+            });
+            
+            // Use MutationObserver to catch dynamically added buttons
+            if (window.MutationObserver && document.getElementById('changelist-form')) {
+                var observer = new MutationObserver(function(mutations) {
+                    var foundSave = false;
+                    mutations.forEach(function(mutation) {
+                        mutation.addedNodes.forEach(function(node) {
+                            if (node.nodeType === 1) { // Element node
+                                if ($(node).find('input[name="_save"], button[name="_save"]').length > 0 ||
+                                    $(node).is('input[name="_save"], button[name="_save"]')) {
+                                    foundSave = true;
+                                }
+                            }
+                        });
+                    });
+                    if (foundSave) {
+                        removeSaveButton();
+                    }
+                });
+                
+                $(document).ready(function() {
+                    var form = document.getElementById('changelist-form');
+                    if (form) {
+                        observer.observe(form, {
+                            childList: true,
+                            subtree: true
+                        });
+                    }
+                });
+            }
+        })(django.jQuery);
+    </script>
+{% endblock %}
+

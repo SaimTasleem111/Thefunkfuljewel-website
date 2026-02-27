@@ -1,109 +1,100 @@
 <div class="py-1 bg-black">
   <div class="container">
-    <div
-      class="row no-gutters d-flex align-items-start align-items-center px-md-0"
-    >
+    <div class="row no-gutters d-flex align-items-start align-items-center px-md-0">
       <div class="col-lg-12 d-block">
         <div class="row d-flex">
           <div class="col-md pr-4 d-flex topper align-items-center">
-            <div
-              class="icon mr-2 d-flex justify-content-center align-items-center"
-            >
+            <div class="icon mr-2 d-flex justify-content-center align-items-center">
               <span class="icon-phone2"></span>
             </div>
-            <span class="text">+ 1235 2355 98</span>
+            <span class="text">+92 300 1234567</span>
           </div>
           <div class="col-md pr-4 d-flex topper align-items-center">
-            <div
-              class="icon mr-2 d-flex justify-content-center align-items-center"
-            >
+            <div class="icon mr-2 d-flex justify-content-center align-items-center">
               <span class="icon-paper-plane"></span>
             </div>
-            <span class="text">youremail@email.com</span>
+            <span class="text">support@thefunkfuljewel.com</span>
           </div>
-          <div
-            class="col-md-5 pr-4 d-flex topper align-items-center text-lg-right"
-          >
-            <span class="text"
-              >3-5 Business days delivery &amp; Free Returns</span
-            >
+          <div class="col-md-5 pr-4 d-flex topper align-items-center text-lg-right">
+            <span class="text">Cash on Delivery Nationwide | Free Shipping over ₨3,000</span>
           </div>
         </div>
       </div>
     </div>
   </div>
 </div>
-<nav
-  class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light"
-  id="ftco-navbar"
->
+
+<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
   <div class="container">
-    <a class="navbar-brand" href="{% url 'home' %}">Minishop</a>
-    <button
-      class="navbar-toggler"
-      type="button"
-      data-toggle="collapse"
-      data-target="#ftco-nav"
-      aria-controls="ftco-nav"
-      aria-expanded="false"
-      aria-label="Toggle navigation"
-    >
+
+    <!-- ✅ Brand Name + Tagline -->
+<a class="navbar-brand" href="{% url 'home' %}">
+  <span class="brand-name">The Funkful Jewel</span>
+  <span class="tagline">Luxury jewelry. Everyday beauty.</span>
+</a>
+
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="oi oi-menu"></span> Menu
     </button>
+
     {% url "home" as home_url %}
     {% url "about" as about_url %}
     {% url "contact" as contact_url %}
     {% url "blog" as blog_url %}
     {% url "login" as login_url %}
     {% url "register" as register_url %}
+
     <div class="collapse navbar-collapse" id="ftco-nav">
       <ul class="navbar-nav ml-auto">
-        <li class="nav-item {% if request.path == home_url %}active{% endif %}">
-          <a href="{% url 'home' %}" class="nav-link">Home</a>
-        </li>
+        <li class="nav-item {% if request.path == home_url %}active{% endif %}"><a href="{% url 'home' %}" class="nav-link">Home</a></li>
         <li class="nav-item dropdown">
-          <a
-            class="nav-link dropdown-toggle"
-            href="#"
-            id="dropdown04"
-            data-toggle="dropdown"
-            aria-haspopup="true"
-            aria-expanded="false"
-            >Catalog</a
-          >
+          <a class="nav-link dropdown-toggle" href="#" id="dropdown04" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Shop</a>
           <div class="dropdown-menu" aria-labelledby="dropdown04">
-            <a class="dropdown-item" href="{% url "shop" %}">Shop</a>
-            <a class="dropdown-item" href="#"
-              >Single Product</a
-            >
-            <a class="dropdown-item" href="cart.html">Cart</a>
-            <a class="dropdown-item" href="checkout.html">Checkout</a>
+            <a class="dropdown-item" href="{% url "shop" %}">All Products</a>
+            <a class="dropdown-item" href="{% url 'cart' %}">Cart</a>
+            <a class="dropdown-item" href="{% url 'checkout' %}">Checkout</a>
           </div>
         </li>
-        <li class="nav-item {% if request.path == about_url %}active{% endif %}">
-          <a href="{% url 'about' %}" class="nav-link">About</a>
-        </li>
-        <li class="nav-item {% if request.path == blog_url %}active{% endif %} "><a href="{% url 'blog' %}" class="nav-link">Blog</a></li>
-        <li class="nav-item {% if request.path == contact_url %}active{% endif %}">
-          <a href="{% url 'contact' %}" class="nav-link">Contact</a>
-        </li>
+        <li class="nav-item {% if request.path == about_url %}active{% endif %}"><a href="{% url 'about' %}" class="nav-link">About</a></li>
+        <li class="nav-item {% if request.path == blog_url %}active{% endif %}"><a href="{% url 'blog' %}" class="nav-link">Blog</a></li>
+        <li class="nav-item {% if request.path == contact_url %}active{% endif %}"><a href="{% url 'contact' %}" class="nav-link">Contact</a></li>
         <li class="nav-item cta cta-colored">
-          <a href="{% url 'cart' %}" class="nav-link"
-            ><span class="icon-shopping_cart"></span>[{{ cart_count }}] </a
-          >
+          <a href="{% url 'cart' %}" class="nav-link"><span class="icon-shopping_cart"></span>[{{ cart_count }}]</a>
         </li>
+
         {% if user.is_authenticated %}
-          <li class="nav-item ">
-            <a href="{% url 'vendor_dashboard' %}" class="nav-link">Dashboard</a>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <i class="fas fa-user-circle mr-1"></i>{{ user.first_name|default:user.username }}
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown" style="min-width: 250px;">
+              <div class="px-3 py-2 border-bottom">
+                <div class="font-weight-bold text-dark">{{ user.get_full_name|default:user.username }}</div>
+                <small class="text-muted">
+                  <i class="fas fa-calendar-alt mr-1"></i>Member since {{ user.date_joined|date:"M Y" }}
+                </small>
+              </div>
+              {% if not user.is_superuser %}
+                <a class="dropdown-item" href="{% url 'account' %}">
+                  <i class="fas fa-user mr-2"></i>My Account
+                </a>
+                <div class="dropdown-divider"></div>
+              {% endif %}
+              {% if user.is_superuser %}
+                <a class="dropdown-item" href="{% url 'admin_dashboard' %}">
+                  <i class="fas fa-tachometer-alt mr-2"></i>Admin Dashboard
+                </a>
+                <div class="dropdown-divider"></div>
+              {% endif %}
+              <a class="dropdown-item text-danger" href="{% url 'logout' %}">
+                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+              </a>
+            </div>
           </li>
-          
         {% else %}
-          <li class="nav-item {% if request.path == login_url %}active{% endif %}">
-            <a href="{% url 'login' %}" class="nav-link">login</a>
-          </li>
-          <li class="nav-item {% if request.path == register_url %}active{% endif %}">
-            <a href="{% url 'register' %}" class="nav-link">register</a>
-          </li>
+          <li class="nav-item {% if request.path == login_url %}active{% endif %}"><a href="{% url 'login' %}" class="nav-link">Login</a></li>
+          <li class="nav-item {% if request.path == register_url %}active{% endif %}"><a href="{% url 'register' %}" class="nav-link">Register</a></li>
         {% endif %}
       </ul>
     </div>
